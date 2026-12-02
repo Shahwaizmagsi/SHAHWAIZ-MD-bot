@@ -69,6 +69,10 @@ const getText = (m) => {
     || '';
 };
 
+const STATE_FILE = path.join(process.cwd(), 'translate_state.json');
+let state = { on: true };
+try { state = Object.assign(state, JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))); } catch (e) {}
+const saveState = () => { try { fs.writeFileSync(STATE_FILE, JSON.stringify(state)); } catch (e) {} };
 const IN_MARK = '🌐';   // incoming translation marker
 const OUT_MARK = '🔁';  // outgoing translation marker
 const langOf = new Map();   // jid -> last foreign language
@@ -138,6 +142,7 @@ const attach = (sock) => {
     for (const m of messages || []) {
       try {
         if (!m.message || !m.key) continue;
+        if (!state.on) continue;
         const jid = m.key.remoteJid || '';
         if (!jid.endsWith('@s.whatsapp.net') && !jid.endsWith('@lid') && !jid.endsWith('@g.us')) continue;
         const id = m.key.id;
@@ -171,4 +176,13 @@ if (!global.__translateAttached) {
   setInterval(() => attach(global.sock), 3000);
 }
 
-module.exports = () => {};
+module.exports = ({ cmd }) => {
+  cmd('translate', 'AI Assistant', '[Auto Translator] .translate on / off / status', async (c) => {
+    if (!(c.msg && c.msg.key && c.msg.key.fromMe)) return;
+    const a = (c.text || '').trim().toLowerCase();
+    if (a === 'on') { state.on = true; saveState(); return c.reply('✅ *Translate ON*'); }
+    if (a === 'off') { state.on = false; saveState(); return c.reply('🔕 *Translate OFF*'); }
+    return c.reply('🌐 *Translate:* ' + (state.on ? 'ON ✅' : 'OFF 🔕') + '\n\nUse: .translate on / .translate off');
+  });
+};
+
