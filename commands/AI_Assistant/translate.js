@@ -23,7 +23,7 @@ const pickModels = async (key) => {
     const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + key } });
     const j = await r.json();
     let ids = ((j && j.data) || []).map(x => x.id).filter(id => id && !/whisper|guard|tts|playai|embed|orpheus|safeguard/i.test(id));
-    const rank = id => /gpt-oss-20b/i.test(id) ? 0 : /gpt-oss-120b/i.test(id) ? 1 : /qwen/i.test(id) ? 2 : /allam/i.test(id) ? 3 : 4;
+    const rank = id => /gpt-oss-120b/i.test(id) ? 0 : /gpt-oss-20b/i.test(id) ? 1 : /qwen/i.test(id) ? 2 : /allam/i.test(id) ? 3 : 4;
     ids.sort((x, y) => rank(x) - rank(y));
     if (ids.length) { modelCache = ids.slice(0, 4); return modelCache; }
   } catch (e) {}
@@ -77,23 +77,43 @@ const chain = new Map();
 const attached = new WeakSet();
 
 const SYS_IN =
-  'You are a strict translator. The user gives one WhatsApp message. ' +
-  'If the message is written in Urdu script OR in Roman Urdu (Urdu written with English letters, like "kya haal hai"), reply exactly: SKIP. ' +
-  'If it has no real words (only emoji, numbers, link), reply exactly: SKIP. ' +
-  'Otherwise (any other language including Hindi, Punjabi, Pashto, Arabic, English, Chinese, Turkish, etc.) ' +
-  'reply in this exact format: LanguageName||Translation in Roman Urdu (Urdu written in English letters, simple and natural). ' +
-  'No explanations.';
+  'You translate WhatsApp messages into Roman Urdu (Urdu written with English letters). ' +
+  'If the message is in Urdu script or already in Roman Urdu, reply exactly: SKIP. ' +
+  'If it has no real words (only emoji, numbers, links), reply exactly: SKIP. ' +
+  'Otherwise reply in this exact format: LanguageName||Roman Urdu translation. ' +
+  'The translation MUST be in Urdu words (like "kya haal hai", "abhi", "mein", "hain"), NEVER copy the original text. ' +
+  'Keep emojis. Example: English "Where are you?" -> English||Aap kahan ho? ' +
+  'Example: Swahili "Habari yako" -> Swahili||Aap kaise ho? No explanations.';
 
-const handleIn = async (sock, m, jid, text) => {
-  const out = await ask(SYS_IN, text);
-  if (!out || /^SKIP/i.test(out)) return;
+const sameAs = (a, b) => {
+  const wa = ((a || '').toLowerCase().match(/\p{L}+/gu)) || [];
+  const wb = new Set(((b || '').toLowerCase().match(/\p{L}+/gu)) || []);
+  if (!wa.length || !wb.size) return true;
+  const hit = wa.filter(w => wb.has(w)).length;
+  return wa.length >= 3 ? hit / wa.length > 0.7 : wa.join('') === Array.from(wb).join('');
+};
+
+const parseIn = (out) => {
+  if (!out || /^SKIP/i.test(out)) return null;
   const i = out.indexOf('||');
-  if (i < 0) return;
+  if (i < 0) return null;
   const lang = out.slice(0, i).trim();
   const tr = out.slice(i + 2).trim();
-  if (!lang || !tr) return;
-  langOf.set(jid, lang);
-  await sock.sendMessage(jid, { text: IN_MARK + ' *Roman Urdu* (' + lang + ')\n\n' + tr }, { quoted: m });
+  return lang && tr ? { lang, tr } : null;
+};
+
+const handleIn = async (sock, m, jid, text) => {
+  let out = await ask(SYS_IN, text);
+  if (out && /^SKIP/i.test(out)) return;
+  let r = parseIn(out);
+  if (!r || sameAs(r.tr, text)) {
+    const out2 = await ask(SYS_IN + ' Your last answer copied the original. Translate the MEANING into Urdu words now.', text);
+    if (out2 && /^SKIP/i.test(out2)) return;
+    r = parseIn(out2);
+    if (!r || sameAs(r.tr, text)) return;
+  }
+  langOf.set(jid, r.lang);
+  await sock.sendMessage(jid, { text: IN_MARK + ' *Roman Urdu* (' + r.lang + ')\n\n' + r.tr }, { quoted: m });
 };
 
 const handleOut = async (sock, m, jid, text) => {
