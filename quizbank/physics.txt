@@ -1,0 +1,219 @@
+What is the SI unit of force? | Newton | Joule | Watt | Pascal
+What is the SI unit of energy? | Joule | Newton | Watt | Volt
+What is the speed of light in vacuum? | 3 × 10⁸ m/s | 3 × 10⁶ m/s | 3 × 10⁵ m/s | 3 × 10¹⁰ m/s
+What is the value of g on Earth? | 9.8 m/s² | 8.9 m/s² | 10.8 m/s² | 6.7 m/s²
+What is the SI unit of power? | Watt | Joule | Newton | Ampere
+What is the SI unit of electric current? | Ampere | Volt | Ohm | Watt
+What is the SI unit of resistance? | Ohm | Volt | Ampere | Farad
+Which formula gives Ohm's law? | V = IR | V = I/R | V = I + R | I = VR
+Sound cannot travel through which medium? | Vacuum | Water | Air | Steel
+What is the SI unit of frequency? | Hertz | Decibel | Pascal | Tesla
+Who gave the law of universal gravitation? | Isaac Newton | Albert Einstein | Galileo | Michael Faraday
+Who gave the theory of relativity? | Albert Einstein | Isaac Newton | Niels Bohr | James Maxwell
+Which mirror is used in vehicle headlights? | Concave | Convex | Plane | Cylindrical
+Which mirror is used as a vehicle rear-view mirror? | Convex | Concave | Plane | Spherical
+What is the SI unit of pressure? | Pascal | Newton | Joule | Watt
+What is the approximate speed of sound in air? | 340 m/s | 3400 m/s | 34 m/s | 3 × 10⁸ m/s
+Energy possessed by a moving body is called? | Kinetic energy | Potential energy | Heat energy | Chemical energy
+Newton's first law of motion is also called? | Law of inertia | Law of gravitation | Law of action and reaction | Law of momentum
+Which instrument measures atmospheric pressure? | Barometer | Thermometer | Ammeter | Hygrometer
+What is the SI unit of electric charge? | Coulomb | Ampere | Volt | Henry
+Which formula gives speed? | Distance / Time | Time / Distance | Distance × Time | Mass × Acceleration
+Which formula gives force? | Mass × Acceleration | Mass / Acceleration | Mass + Acceleration | Velocity × Time
+Which colour bends the most in a prism? | Violet | Red | Green | Yellow
+Which lens corrects short-sightedness? | Concave lens | Convex lens | Bifocal lens | Cylindrical lens
+What is the SI unit of work? | Joule | Watt | Newton | Pascal
+What is the SI unit of mass? | Kilogram | Gram | Pound | Newton
+A light year is a unit of? | Distance | Time | Speed | Brightness
+A transformer works only on which current? | Alternating current | Direct current | Both AC and DC | Neither
+A fuse wire has which type of melting point? | Low | High | Very high | Zero
+Which particle has a positive charge? | Proton | Electron | Neutron | Photon
+For a particle with de Broglie wavelength λ, what is its momentum magnitude? | h/λ | hλ | λ/h | hc/λ
+What is the maximum Compton wavelength shift for a photon scattered by a free electron? | 2h/(mₑc) | h/(mₑc) | 4h/(mₑc) | 0
+For hydrogen, what is the energy of the photon emitted in a transition from n = 3 to n = 2, given Eₙ = −13.6 eV/n²? | 1.89 eV | 3.40 eV | 1.51 eV | 12.09 eV
+What is the ground-state energy of a particle of mass m in a one-dimensional infinite potential well of width L? | h²/(8mL²) | h²/(2mL²) | h²/(8mL) | 0
+A radioactive sample has half-life T₁/₂. What fraction of its original undecayed nuclei remains after time 3T₁/₂? | 1/8 | 1/6 | 1/4 | 1/3
+What is the activity A of a radioactive sample containing N undecayed nuclei, if its decay constant is λ? | λN | N/λ | λ/N | λ²N
+In electron-positron pair production by a photon near a nucleus, what is the minimum photon energy required? | 2mₑc² | mₑc² | 4mₑc² | mₑc²/2
+For a photon of frequency f, what is its energy according to Planck’s relation? | hf | h/f | hc/f | hf²
+What is the SI unit of magnetic flux density? | tesla | weber | ampere | henry
+What is the direction of the magnetic force on a positive charge moving perpendicular to a uniform magnetic field? | Perpendicular to both the velocity and the magnetic field | Parallel to the velocity | Parallel to the magnetic field | Opposite to the magnetic field
+Which material is strongly attracted to a magnetic field and can retain magnetization? | Ferromagnetic material | Diamagnetic material | Paramagnetic material | Nonmagnetic insulator
+What is the magnetic field inside an ideal long solenoid with n turns per unit length carrying current I? | μ₀nI | μ₀I/n | μ₀n/I | μ₀I
+Which rule gives the direction of the magnetic field around a straight current-carrying wire? | Right-hand grip rule | Fleming’s left-hand rule | Lenz’s law | Coulomb’s law
+What is the magnetic flux through a closed surface due to any arrangement of magnetic fields? | Zero | Always positive | Always negative | Equal to the surface area
+What is the path of a charged particle moving perpendicular to a uniform magnetic field, with no other forces acting? | A circle | A straight line parallel to the field | A parabola | A helix parallel to the field
+A 6 Ω resistor is connected across a 12 V ideal battery. What current flows through it? | 2 A | 0.5 A | 6 A | 72 A
+What is the equivalent resistance of 4 Ω and 6 Ω resistors connected in series? | 10 Ω | 2.4 Ω | 5 Ω | 24 Ω
+What is the equivalent resistance of 6 Ω and 3 Ω resistors connected in parallel? | 2 Ω | 9 Ω | 3 Ω | 18 Ω
+What is the charge passing a point in 4 seconds when the current is 3 A? | 12 C | 0.75 C | 7 C | 24 C
+What is the power dissipated by a 5 Ω resistor carrying a current of 2 A? | 20 W | 10 W | 2.5 W | 50 W
+In a series circuit, which quantity is the same through every component? | current | voltage | resistance | power
+What is the direction of conventional current in an external circuit? | from higher potential to lower potential | from lower potential to higher potential | from the negative terminal to the positive terminal | opposite to the direction of electric field
+What is the capacitance of a capacitor that stores 6 C of charge at a potential difference of 3 V? | 2 F | 0.5 F | 9 F | 18 F
+What is the total resistance of three 2 Ω resistors connected in parallel? | 2/3 Ω | 6 Ω | 2 Ω | 3/2 Ω
+For an ideal gas undergoing an isothermal process, what happens to its internal energy? | It remains constant | It increases | It decreases | It becomes zero
+What is the SI unit of specific heat capacity? | J kg⁻¹ K⁻¹ | J kg K⁻¹ | W kg⁻¹ K⁻¹ | J mol⁻¹
+At constant pressure, how is the heat supplied to a system related to its enthalpy change? | It equals the enthalpy change | It equals the change in internal energy only | It equals the work done by the system | It is always zero
+What is the efficiency of a Carnot engine operating between temperatures Tₕ and T𝑐, measured in kelvins? | 1 − T𝑐/Tₕ | T𝑐/Tₕ | Tₕ/T𝑐 | 1 − Tₕ/T𝑐
+For an ideal gas, which relation gives the mean translational kinetic energy per molecule at absolute temperature T? | 3kT/2 | kT | 3kT | kT/2
+According to the first law of thermodynamics, using ΔU = Q − W, what does W represent? | Work done by the system | Work done on the system | Heat released by the system | Change in the system's entropy
+During the melting of a pure substance at constant pressure, what happens to its temperature? | It remains constant | It rises steadily | It falls steadily | It alternates between rising and falling
+What is the approximate value of the universal gas constant R? | 8.31 J mol⁻¹ K⁻¹ | 1.38 × 10⁻²³ J mol⁻¹ K⁻¹ | 6.02 × 10²³ J mol⁻¹ K⁻¹ | 9.81 J mol⁻¹ K⁻¹
+In a reversible adiabatic process for an ideal gas, which quantity remains constant? | Entropy | Temperature | Pressure | Volume
+What type of wave is sound in air? | Longitudinal wave | Transverse wave | Electromagnetic wave | Surface wave
+What is the approximate speed of sound in air at room temperature? | 340 m/s | 34 m/s | 3,000 m/s | 300,000,000 m/s
+What determines the pitch of a sound? | Frequency | Amplitude | Wavelength alone | Loudness
+What does the amplitude of a sound wave mainly affect? | Loudness | Pitch | Speed | Frequency
+Can sound travel through a vacuum? | No | Yes, at the speed of light | Yes, but only at low frequencies | Yes, if it is loud enough
+What is the unit of wavelength? | Metre | Hertz | Second | Watt
+What happens to the frequency of a sound when its pitch rises? | It increases | It decreases | It stays the same | It becomes zero
+Which property of a medium primarily determines the speed of sound in it? | Its physical properties | The sound's loudness | The sound's pitch | The listener's distance
+What is the frequency of a wave that completes 5 cycles in 1 second? | 5 Hz | 1 Hz | 10 Hz | 0.2 Hz
+What is the direction of the magnetic field around a long straight wire carrying conventional current? | Given by the right-hand grip rule | Along the wire in the direction of current | Directly toward the wire | Directly away from the wire
+How does the magnetic field inside a long ideal solenoid change if its turn density and current are both doubled? | It becomes four times as large | It becomes twice as large | It remains unchanged | It becomes half as large
+A car travels 120 m in 6 s at constant speed; what is its speed? | 20 m/s | 18 m/s | 24 m/s | 720 m/s
+What is the acceleration of an object whose velocity changes from 4 m/s to 16 m/s in 3 s? | 4 m/s² | 6 m/s² | 12 m/s² | 36 m/s²
+A 2 kg object accelerates at 3 m/s²; what is the net force on it? | 6 N | 1.5 N | 5 N | 9 N
+What is the weight of a 5 kg object on Earth if gravitational acceleration is 9.8 m/s²? | 49 N | 5 N | 9.8 N | 50 kg
+A 10 N force acts to the right while a 4 N force acts to the left; what is the net force? | 6 N to the right | 14 N to the right | 6 N to the left | 14 N to the left
+What is the momentum of a 3 kg object moving at 4 m/s? | 12 kg·m/s | 7 kg·m/s | 1.33 kg·m/s | 24 kg·m/s
+A ball is thrown vertically upward; at its highest point, what is its acceleration, neglecting air resistance? | 9.8 m/s² downward | 0 m/s² | 9.8 m/s² upward | 0 m/s² downward
+A 2 kg object moving at 5 m/s comes to rest; what is the magnitude of its change in momentum? | 10 kg·m/s | 2.5 kg·m/s | 7 kg·m/s | 0 kg·m/s
+An object moves in a circle at constant speed; which statement about its velocity is correct? | Its direction changes continuously | Its magnitude and direction remain constant | Its magnitude changes continuously | Its acceleration is zero
+A 6 kg object experiences a net force of 18 N; what is its acceleration? | 3 m/s² | 108 m/s² | 12 m/s² | 0.33 m/s²
+A cube of side 0.10 m and density 800 kg/m³ floats in water; what fraction of its volume is submerged? | 0.80 | 0.20 | 1.00 | 0.125
+An object weighs 60 N in air and 40 N when fully submerged in water; what is the object's volume? | 2.04 × 10⁻³ m³ | 4.08 × 10⁻³ m³ | 6.12 × 10⁻³ m³ | 2.04 × 10⁻² m³
+For an ideal gas undergoing an isothermal process, which quantity remains constant? | Temperature | Pressure | Volume | Internal energy
+What is the efficiency of a Carnot engine operating between absolute temperatures Tₕ and T𝑐? | 1 − T𝑐/Tₕ | 1 − Tₕ/T𝑐 | T𝑐/Tₕ | Tₕ/T𝑐
+What is the rms speed of molecules in an ideal gas proportional to, at fixed molar mass? | The square root of absolute temperature | Absolute temperature | The inverse of absolute temperature | The square of absolute temperature
+In an adiabatic process, what is the heat exchanged between a system and its surroundings? | Zero | Equal to the work done by the system | Equal to the change in internal energy | Constant and nonzero
+Which mode of heat transfer can occur through a vacuum? | Radiation | Conduction | Convection | Conduction and convection
+For an ideal gas, what is the change in internal energy during a complete cycle? | Zero | Equal to the net heat absorbed | Equal to the net work done | Greater than zero
+If the absolute temperature of an ideal gas is doubled at constant volume, what happens to its pressure? | It doubles | It halves | It remains unchanged | It quadruples
+What is pressure defined as? | force per unit area | mass per unit volume | energy per unit time | distance per unit time
+What happens to pressure when the same force acts on a smaller area? | It increases | It decreases | It stays the same | It becomes zero
+What instrument is commonly used to measure atmospheric pressure? | barometer | thermometer | ammeter | hydrometer
+What is the pressure at a depth in a stationary liquid proportional to? | The depth below the surface | The container's color | The liquid's total volume | The container's shape
+In which direction does pressure in a fluid at rest act? | In all directions | Downward only | Upward only | Horizontally only
+Which principle states that pressure applied to an enclosed fluid is transmitted throughout the fluid? | Pascal's principle | Archimedes' principle | Hooke's law | Ohm's law
+What upward force does a fluid exert on an immersed object? | Buoyant force | Frictional force | Magnetic force | Centripetal force
+When does an object float in a fluid? | When its average density is less than the fluid's density | When its mass is zero | When its volume is zero | When its density is greater than the fluid's density
+What is the approximate atmospheric pressure at sea level? | 101,325 pascals | 1,000 pascals | 10,000 pascals | 1,000,000 pascals
+A 12 V ideal battery is connected to 2 Ω and 4 Ω resistors in series; what is the power dissipated in the 4 Ω resistor? | 16 W | 8 W | 24 W | 36 W
+What is the equivalent capacitance of 6 μF and 3 μF capacitors connected in series? | 2 μF | 9 μF | 4.5 μF | 18 μF
+A 10 Ω resistor is connected in parallel with a 15 Ω resistor; what is their equivalent resistance? | 6 Ω | 25 Ω | 12.5 Ω | 5 Ω
+A 5 Ω resistor carries a steady current of 2 A for 3 minutes; how much electrical energy does it dissipate? | 3600 J | 1800 J | 600 J | 7200 J
+What is the magnitude of the electric field inside a conductor in electrostatic equilibrium? | Zero | Equal to the surface charge density divided by permittivity | Uniform and nonzero | Dependent on the conductor’s volume
+Which pole of a freely suspended bar magnet points approximately toward geographic north? | north-seeking pole | south-seeking pole | east-seeking pole | west-seeking pole
+What happens when two north poles of magnets are brought together? | They repel | They attract | They have no effect on each other | They lose their magnetism
+Which material is strongly attracted to a magnet? | iron | glass | copper | wood
+What is the name of the region around a magnet where magnetic forces can act? | magnetic field | electric circuit | sound field | gravitational wave
+What shape do the magnetic field lines around a straight current-carrying wire form? | concentric circles | straight parallel lines | ellipses centered on the wire | radial lines
+Which device uses an electromagnet to lift scrap iron? | magnetic crane | thermometer | telescope | barometer
+What happens to the magnetic field of an electromagnet when the current through its coil is increased? | It becomes stronger | It becomes weaker | It disappears | Its direction always reverses
+Where is the magnetic force strongest on a bar magnet? | at its poles | at its center | equally everywhere | outside the magnetic field
+What is the direction of conventional current in a wire carrying direct current? | from positive to negative | from negative to positive | in both directions at once | perpendicular to the wire
+What is the change in entropy when one mole of an ideal gas is heated reversibly at constant volume from T₁ to T₂? | Cᵥ ln(T₂/T₁) | Cₚ ln(T₂/T₁) | R ln(T₂/T₁) | Cᵥ(T₂−T₁)/T₁
+For a Carnot engine operating between reservoirs at 600 K and 300 K, what is its maximum possible efficiency? | 50% | 25% | 75% | 100%
+For one mole of a monatomic ideal gas undergoing an adiabatic process, what is the value of γ = Cₚ/Cᵥ? | 5/3 | 7/5 | 4/3 | 3/2
+For an ideal gas undergoing a quasistatic adiabatic process, which relation holds between pressure P and volume V? | PVᵞ = constant | PV = constant | P/Vᵞ = constant | PᵞV = constant
+What is the change in entropy when one mole of an ideal gas expands isothermally and reversibly from V₁ to 3V₁? | R ln 3 | 3R ln 3 | R/3 | Zero
+At the critical point of a pure substance, what happens to the distinction between its liquid and vapor phases? | The distinction disappears | The liquid and vapor have equal densities but remain separate phases | The vapor condenses completely into liquid | The substance must freeze
+A constant force F = 3i + 4j N displaces an object by d = 2i − j m; how much work does the force do? | 2 J | 10 J | 4 J | −2 J
+A 2 kg object initially at rest is acted on by a net force that does 36 J of work; what is its final speed? | 6 m/s | 3 m/s | 18 m/s | 36 m/s
+A particle moves from x = 0 to x = 2 m under the force F(x) = 3x² N; how much work is done by this force? | 8 J | 12 J | 4 J | 24 J
+A 5 kg object moving at 6 m/s experiences a constant opposing force of 15 N; how far does it travel before stopping? | 6 m | 3 m | 12 m | 30 m
+A floating object has 75% of its volume submerged in water; what is the object’s average density? | 750 kg/m³ | 1330 kg/m³ | 250 kg/m³ | 1000 kg/m³
+In a transverse wave, how do particles of the medium move relative to the direction of wave travel? | Perpendicular to the direction of travel | Parallel to the direction of travel | In a circular path only | They remain stationary
+A sound wave travels at 340 m/s and has a frequency of 170 Hz; what is its wavelength? | 2 m | 0.5 m | 170 m | 510 m
+Which property of a sound wave determines its pitch? | Frequency | Amplitude | Speed | Wavelength alone
+What happens to the speed of sound in air as the air temperature increases? | It increases | It decreases | It remains unchanged | It becomes zero
+Which type of wave is sound in air? | Longitudinal wave | Transverse wave | Electromagnetic wave | Standing wave only
+What is the period of a wave with a frequency of 20 Hz? | 0.05 s | 20 s | 0.5 s | 400 s
+When two waves meet and their displacements add, what is this effect called? | Interference | Refraction | Diffraction | Polarization
+What is the approximate frequency range of human hearing for a young person with typical hearing? | 20 Hz to 20,000 Hz | 2 Hz to 200 Hz | 200 Hz to 200,000 Hz | 0 Hz to 2,000 Hz
+A wave has a frequency of 5 Hz and a wavelength of 3 m; what is its speed? | 15 m/s | 8 m/s | 1.67 m/s | 0.6 m/s
+How is work calculated when a constant force acts in the direction of motion? | Force multiplied by displacement | Mass multiplied by acceleration | Power multiplied by time squared | Force divided by displacement
+How much work is done when a 10 N force moves an object 2 m in the same direction? | 20 J | 5 J | 12 J | 40 J
+What is the kinetic energy of an object due to? | Its motion | Its height above the ground | Its temperature alone | Its electric charge
+Which formula gives the kinetic energy of an object of mass m and speed v? | One-half mv squared | mv | mgh | Force divided by area
+What happens to an object's kinetic energy if its speed doubles while its mass stays the same? | It becomes four times as large | It doubles | It becomes half as large | It stays the same
+What kind of energy does an object have because of its height above the ground? | Gravitational potential energy | Kinetic energy | Sound energy | Chemical energy
+Which formula gives gravitational potential energy near Earth's surface? | mgh | One-half mv squared | F divided by A | mv
+What is the work done by a force perpendicular to an object's displacement? | Zero | Equal to the force | Equal to the displacement | Always negative
+What is power in physics? | The rate at which work is done | The total distance traveled | The force per unit area | The energy stored due to height
+A satellite in a circular orbit has orbital radius r from the center of a planet of mass M; what is its orbital speed? | √(GM/r) | √(2GM/r) | GM/r | √(GM/2r)
+What is the escape speed from a planet’s surface of radius R and mass M, neglecting atmospheric effects? | √(2GM/R) | √(GM/R) | 2GM/R | √(GM/2R)
+For a satellite in a circular orbit, what is the ratio of its total mechanical energy to its kinetic energy? | −1 | −2 | 1 | 2
+What force keeps planets in orbit around the Sun? | Gravity | Friction | Magnetism | Air resistance
+What is the approximate acceleration due to gravity at Earth's surface? | 9.8 m/s² | 3.7 m/s² | 24.8 m/s² | 1.6 m/s²
+Which object is at the center of our solar system? | The Sun | Earth | The Moon | Jupiter
+What is the name of Earth's natural satellite? | The Moon | Mars | Venus | The Sun
+What force pulls objects toward the center of Earth? | Gravity | Electric force | Buoyant force | Nuclear force
+Which planet is known as the Red Planet? | Mars | Venus | Saturn | Neptune
+What is the approximate shape of Earth's orbit around the Sun? | Ellipse | Square | Straight line | Triangle
+What is the name of the path an object follows as it moves around another object in space? | Orbit | Axis | Crater | Equator
+Which planet is the largest in the solar system? | Jupiter | Earth | Mercury | Mars
+What is the name of the galaxy that contains our solar system? | The Milky Way | Andromeda | Whirlpool Galaxy | Triangulum Galaxy
+According to Ohm’s law, what is the current through a 6 Ω resistor connected across 12 V? | 2 A | 0.5 A | 6 A | 72 A
+What is the equivalent resistance of 4 Ω and 12 Ω resistors connected in parallel? | 3 Ω | 8 Ω | 16 Ω | 48 Ω
+How much charge passes a point in 5 s when the current is 3 A? | 15 C | 0.6 C | 8 C | 15 A
+What is the power dissipated by a 10 Ω resistor carrying a current of 2 A? | 40 W | 20 W | 5 W | 200 W
+What is the equivalent resistance of 5 Ω and 7 Ω resistors connected in series? | 12 Ω | 2 Ω | 35 Ω | 1.7 Ω
+What is the magnitude of the charge on an electron? | 1.60 × 10⁻¹⁹ C | 1.60 × 10⁻¹⁶ C | 9.11 × 10⁻³¹ C | 6.02 × 10²³ C
+What is the magnetic force on a stationary point charge in a magnetic field? | Zero | Maximum | Equal to its electric force | Dependent only on the field strength
+What is the capacitance of a capacitor that stores 24 μC at a potential difference of 6 V? | 4 μF | 0.25 μF | 18 μF | 144 μF
+What is the total charge stored on capacitors of 2 μF and 3 μF connected in parallel across 10 V? | 50 μC | 12 μC | 5 μC | 60 μC
+What happens to the resistance of an ideal metallic conductor as its temperature increases? | It increases | It decreases | It remains constant | It becomes zero
+The pressure at a point in a stationary liquid of density ρ and depth h below the surface is? | ρgh | ρg/h | gh/ρ | ρh/g
+A force of 120 N acts normally on an area of 0.4 m²; what pressure does it exert? | 300 Pa | 48 Pa | 120 Pa | 30 Pa
+According to Pascal’s principle, an applied pressure change in an enclosed fluid is transmitted how? | Equally throughout the fluid | Only downward | Only to the container walls | Inversely with distance
+An object floats in a liquid when its average density is what compared with the liquid’s density? | Less than the liquid’s density | Greater than the liquid’s density | Exactly twice the liquid’s density | Unrelated to the liquid’s density
+What is the buoyant force on a submerged object equal to, according to Archimedes’ principle? | The weight of the displaced fluid | The weight of the object in air | The pressure at the fluid surface | The mass of the displaced fluid
+At the same depth in the same stationary liquid, how does pressure vary between points? | It is the same at every point | It increases with horizontal distance | It decreases with horizontal distance | It depends on the shape of the container
+If the absolute pressure in a fluid is 150 kPa and atmospheric pressure is 100 kPa, what is the gauge pressure? | 50 kPa | 150 kPa | 250 kPa | 100 kPa
+For steady flow of an incompressible fluid through a pipe, what happens to the fluid speed where the pipe narrows? | It increases | It decreases | It remains constant | It becomes zero
+For a circular orbit of radius r around a spherical body of mass M, what is the orbital speed of a satellite? | √(GM/r) | √(2GM/r) | GM/r | √(GM/2r)
+What is the escape speed from a spherical body of mass M and radius R, neglecting atmospheric effects? | √(2GM/R) | √(GM/R) | 2GM/R | √(GM/2R)
+A satellite moves in a circular orbit of radius r around a body of mass M. What is its orbital period? | 2π√(r³/GM) | 2π√(GM/r³) | √(GM/r) | 2πr√(GM)
+At the point in its orbit farthest from Earth, a satellite has what speed compared with its speed at the nearest point? | Lower speed | Higher speed | The same speed | Zero speed
+What is the total mechanical energy of a satellite of mass m in a circular orbit of radius r around a body of mass M? | −GMm/(2r) | −GMm/r | GMm/(2r) | GMm/r
+A car travels 120 m in 10 s at constant speed; what is its speed? | 12 m/s | 10 m/s | 1200 m/s | 0.083 m/s
+What is the acceleration of an object moving at constant velocity? | 0 m/s² | 1 m/s² | 9.8 m/s² | It depends on its mass
+What is the weight of a 5 kg object near Earth's surface, taking g as 9.8 m/s²? | 49 N | 5 N | 9.8 N | 0.51 N
+A 10 N net force acts on a 2 kg object; what is its acceleration? | 5 m/s² | 20 m/s² | 0.2 m/s² | 12 m/s²
+A projectile is launched horizontally from a height; neglecting air resistance, what happens to its horizontal velocity? | It remains constant | It steadily increases | It steadily decreases | It becomes zero immediately
+What is the magnitude of the momentum of a 3 kg object moving at 4 m/s? | 12 kg·m/s | 7 kg·m/s | 1.33 kg·m/s | 24 kg·m/s
+A 20 N force acts perpendicular to a 3 m lever arm; what torque magnitude does it produce? | 60 N·m | 23 N·m | 6.7 N·m | 17 N·m
+A 4 kg object experiences a net force of 12 N; what is its acceleration? | 3 m/s² | 48 m/s² | 8 m/s² | 0.33 m/s²
+For a satellite in a circular orbit of radius r around a planet of mass M, what is its orbital speed? | √(GM/r) | √(2GM/r) | GM/r | √(GM/r²)
+What is the escape speed from a planet of mass M and radius R, neglecting atmosphere and rotation? | √(2GM/R) | √(GM/R) | 2GM/R | √(GM/2R)
+At which point in an elliptical orbit is a satellite’s speed greatest? | Periapsis | Apoapsis | At either end of the semimajor axis | At the point farthest from the orbital plane
+At what altitude above Earth’s surface does a geostationary satellite orbit? | Approximately 35,800 km | Approximately 400 km | Approximately 20,200 km | Approximately 42,200 km
+A 2 kg object moving at 6 m/s is brought to rest by a constant force over 3 m; what is the force magnitude? | 12 N | 6 N | 18 N | 36 N
+A conservative force does 25 J of work on a system; what is the change in its potential energy? | −25 J | 25 J | 0 J | −50 J
+A 2 kg object has velocity (3î + 4ĵ) m/s; what is its kinetic energy? | 25 J | 50 J | 12.5 J | 10 J
+A spring with spring constant 200 N/m is compressed by 0.10 m; how much elastic potential energy is stored? | 1 J | 2 J | 10 J | 0.5 J
+A 4 kg object moving at 5 m/s experiences a constant opposing force of 10 N; how far does it travel before stopping? | 5 m | 2.5 m | 10 m | 20 m
+A 1000 kg car increases its speed from 10 m/s to 20 m/s; what is the net work done on it? | 150 kJ | 100 kJ | 200 kJ | 300 kJ
+A force F = (2xî + 3ĵ) N moves a particle from (0, 0) m to (4, 2) m along a straight line; what work does the force do? | 28 J | 20 J | 32 J | 14 J
+Which celestial body orbits Earth? | The Moon | Mars | The Sun | Venus
+What is the natural satellite of Earth? | The Moon | Phobos | Europa | Titan
+Which planet is closest to the Sun? | Mercury | Venus | Earth | Mars
+What is the force of gravity between two objects affected by? | Their masses and the distance between them | Their colors and temperatures | Their shapes and speeds only | Their electrical charges only
+What is the name of the path a planet follows around the Sun? | An orbit | An axis | A horizon | An eclipse
+What is a light-year a measure of? | Distance | Time | Mass | Temperature
+What is the shape of Earth's orbit around the Sun? | Elliptical | Square | Triangular | Perfectly straight
+What is the force of gravity between two objects proportional to? | The product of their masses | The sum of their temperatures | The difference in their speeds | The product of their volumes
+What happens to the gravitational force between two objects when the distance between them increases? | It decreases | It increases | It stays the same | It becomes zero immediately
+Which planet is the largest in our solar system? | Jupiter | Earth | Mars | Mercury
+The magnetic force on a charged particle moving parallel to a uniform magnetic field is: | zero | maximum | equal to its weight | dependent only on its mass
+The SI unit of magnetic flux density is the: | tesla | weber | henry | coulomb
+A charged particle moves in a circle in a uniform magnetic field when its velocity is: | perpendicular to the magnetic field | parallel to the magnetic field | zero | opposite to the magnetic field
+The magnetic field lines around a long, straight current-carrying wire form: | concentric circles centered on the wire | straight lines parallel to the wire | radial lines pointing away from the wire | closed loops in planes containing the wire
+The magnetic flux through a flat surface is greatest when the magnetic field is: | perpendicular to the surface | parallel to the surface | at 45° to the surface | zero
+According to Faraday’s law, the magnitude of the induced electromotive force depends on the rate of change of: | magnetic flux | electric charge | resistance | temperature
+A material with a relative permeability slightly less than one is generally: | diamagnetic | ferromagnetic | paramagnetic | superconducting
+The north-seeking end of a freely suspended bar magnet points approximately toward: | geographic north | geographic south | Earth’s equator | the magnetic south pole of the bar magnet
+In a uniform magnetic field, the torque on a current loop is greatest when the loop’s magnetic dipole moment is: | perpendicular to the field | parallel to the field | zero | antiparallel to the field

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHAHWAIZ-MD | WhatsApp Pairing</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1f1a0d, #0a0a0c 70%);
+      color: #f5f5f5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 430px;
+      background: rgba(24, 22, 18, 0.95);
+      border: 1px solid rgba(245, 197, 24, 0.35);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.65);
+    }
+    .header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .badge {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, #f5c518, #b8860b);
+      color: #000; font-weight: 900; font-size: 20px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .title h1 { font-size: 19px; color: #f5c518; letter-spacing: 0.5px; }
+    .title p { font-size: 12px; color: #aaa; }
+    .status {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(34, 197, 94, 0.15); color: #4ade80;
+      padding: 5px 12px; border-radius: 99px; font-size: 12px; margin-bottom: 18px;
+    }
+    .dot { width: 8px; height: 8px; background: #4ade80; border-radius: 50%; }
+    .guide {
+      background: #12110e; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 16px; margin-bottom: 20px;
+    }
+    .guide h3 { color: #f5c518; font-size: 15px; margin-bottom: 10px; }
+    .guide ol { padding-left: 18px; font-size: 13px; color: #d4d4d4; line-height: 1.7; }
+    input {
+      width: 100%; padding: 15px; border-radius: 12px;
+      border: 1px solid rgba(245, 197, 24, 0.3);
+      background: #0f0e0c; color: #fff; font-size: 16px;
+      outline: none; margin-bottom: 14px;
+    }
+    input:focus { border-color: #f5c518; }
+    button {
+      width: 100%; padding: 15px; border-radius: 12px; border: none;
+      background: linear-gradient(135deg, #f5c518, #eab308);
+      color: #000; font-weight: 700; font-size: 16px; cursor: pointer;
+      transition: transform 0.15s;
+    }
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .result {
+      margin-top: 18px; padding: 16px; border-radius: 12px;
+      background: #12110e; border: 1px solid rgba(245, 197, 24, 0.3);
+      text-align: center; display: none;
+    }
+    .code-box {
+      font-size: 26px; font-weight: 800; letter-spacing: 5px;
+      color: #f5c518; background: #09090b; padding: 14px;
+      border-radius: 10px; margin: 10px 0; cursor: pointer;
+      border: 1px dashed rgba(245, 197, 24, 0.5);
+    }
+    .error {
+      margin-top: 16px; padding: 14px; border-radius: 12px;
+      background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444;
+      color: #fca5a5; font-size: 13px; display: none;
+    }
+    footer { margin-top: 22px; font-size: 12px; color: #777; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="badge">👑</div>
+      <div class="title">
+        <h1>SHAHWAIZ-MD BOT</h1>
+        <p>Multi-User WhatsApp Pairing Portal</p>
+      </div>
+    </div>
+    <div class="status"><span class="dot"></span> System Online</div>
+
+    <div class="guide">
+      <h3>How to connect</h3>
+      <ol>
+        <li>Enter WhatsApp number with country code (e.g. <b>923001234567</b>).</li>
+        <li>Tap <b>Request Pairing Code</b>.</li>
+        <li>Open WhatsApp &rarr; <b>Linked Devices</b> &rarr; <b>Link with phone number</b>.</li>
+        <li>Enter the 8-digit code shown below.</li>
+      </ol>
+    </div>
+
+    <input type="tel" id="phone" placeholder="e.g. 923001234567" />
+    <button id="btn" onclick="getCode()">🔑 Request Pairing Code</button>
+
+    <div class="result" id="resBox">
+      <div style="font-size:13px;color:#bbb;">Pairing code for <b id="numShow"></b>:</div>
+      <div class="code-box" id="codeText" onclick="copyCode()">---- ----</div>
+      <div style="font-size:12px;color:#4ade80;" id="copyHint">Tap the code above to copy</div>
+    </div>
+
+    <div class="error" id="errBox"></div>
+  </div>
+  <footer>&copy; 2026 SHAHWAIZ-MD BOT</footer>
+
+  <script>
+    async function getCode() {
+      const raw = document.getElementById('phone').value.replace(/\D/g, '');
+      const btn = document.getElementById('btn');
+      const resBox = document.getElementById('resBox');
+      const errBox = document.getElementById('errBox');
+      resBox.style.display = 'none';
+      errBox.style.display = 'none';
+
+      if (raw.length < 10) {
+        errBox.textContent = 'Please enter a valid number with country code (e.g. 923001234567).';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Generating Code...';
+
+      try {
+        const res = await fetch('/pair', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ number: raw })
+        });
+        const text = await res.text();
+        let data;
+        try { data = JSON.parse(text); } catch { throw new Error('Server returned invalid response.'); }
+        if (!res.ok || data.error) throw new Error(data.error || 'Failed to get pairing code');
+
+        document.getElementById('numShow').textContent = '+' + raw;
+        document.getElementById('codeText').textContent = data.code;
+        document.getElementById('copyHint').textContent = 'Tap the code above to copy';
+        resBox.style.display = 'block';
+      } catch (e) {
+        errBox.textContent = 'Error: ' + e.message;
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔑 Request Pairing Code';
+      }
+    }
+
+    function copyCode() {
+      const code = document.getElementById('codeText').textContent.replace(/-/g, '');
+      navigator.clipboard.writeText(code);
+      document.getElementById('copyHint').textContent = '✅ Copied to clipboard!';
+    }
+  </script>
+</body>
+</html>

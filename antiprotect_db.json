@@ -1,0 +1,39 @@
+{
+  "autoreact": true,
+  "groups": {
+    "44856839811211@lid": {
+      "antilink": true,
+      "antidelete": true
+    },
+    "140944334680266@lid": {
+      "antidelete": true
+    },
+    "120363430831296089@g.us": {
+      "antisticker": true,
+      "antibad": true,
+      "antispam": true
+    },
+    "156986104655957@lid": {
+      "antispam": true,
+      "antibad": true
+    },
+    "239118881669282@lid": {
+      "antispam": true,
+      "antibad": true,
+      "antisticker": true
+    },
+    "124460065681476@lid": {
+      "antispam": true,
+      "antibad": true
+    },
+    "109556847894601@lid": {
+      "antidelete": true,
+      "antibad": true,
+      "antilink": true,
+      "antibot": true
+    }
+  },
+  "autodp": true,
+  "autobg": true,
+  "autoview": true
+}

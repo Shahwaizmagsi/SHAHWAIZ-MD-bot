@@ -1,0 +1,18 @@
+{
+  "mode": "public",
+  "antilink": {},
+  "welcome": {},
+  "rules": {},
+  "goodbye": {},
+  "polls": {
+    "2796745138264@lid": {
+      "question": "Aslaam u alaikum",
+      "options": [
+        "walekum aslam",
+        "Non muslim"
+      ],
+      "votes": {}
+    }
+  },
+  "settings": {}
+}

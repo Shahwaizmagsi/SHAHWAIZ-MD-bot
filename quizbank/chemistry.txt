@@ -1,0 +1,254 @@
+What is the chemical symbol of gold? | Au | Ag | Gd | Go
+What is the chemical formula of water? | H2O | CO2 | H2O2 | HO
+What is the pH of a neutral solution? | 7 | 0 | 1 | 14
+What is the atomic number of hydrogen? | 1 | 2 | 0 | 8
+Which gas is most abundant in Earth's atmosphere? | Nitrogen | Oxygen | Carbon dioxide | Argon
+What is the common name of sodium chloride? | Table salt | Baking soda | Washing soda | Bleach
+What is the chemical symbol of sodium? | Na | So | S | Sn
+Which is the lightest element? | Hydrogen | Helium | Lithium | Oxygen
+Which acid is found in lemon? | Citric acid | Acetic acid | Lactic acid | Formic acid
+Which acid is found in vinegar? | Acetic acid | Citric acid | Sulphuric acid | Nitric acid
+Which of these is a noble gas? | Neon | Oxygen | Nitrogen | Chlorine
+What is the atomic number of carbon? | 6 | 12 | 8 | 14
+Rusting of iron needs which two things? | Oxygen and moisture | Nitrogen and heat | Hydrogen and light | Helium and water
+What is the chemical formula of baking soda? | NaHCO3 | Na2CO3 | NaOH | NaCl
+What is the charge of an electron? | Negative | Positive | Neutral | Variable
+Which particles are found in the nucleus? | Protons and neutrons | Protons and electrons | Neutrons and electrons | Only electrons
+What is the chemical symbol of iron? | Fe | Ir | In | Fi
+What is the chemical symbol of potassium? | K | P | Po | Pt
+Which is the hardest natural substance? | Diamond | Graphite | Quartz | Iron
+Which gas is mostly used in fire extinguishers? | Carbon dioxide | Oxygen | Hydrogen | Methane
+What is the valency of oxygen? | 2 | 1 | 3 | 4
+Which metal is liquid at room temperature? | Mercury | Sodium | Iron | Lead
+Which acid is present in our stomach? | Hydrochloric acid | Sulphuric acid | Nitric acid | Acetic acid
+Blue litmus paper turns which colour in acid? | Red | Blue | Green | Yellow
+What is the chemical formula of methane? | CH4 | C2H6 | CO2 | C2H4
+Which gas is called laughing gas? | Nitrous oxide | Nitric oxide | Nitrogen dioxide | Nitrogen
+What is the common name of NaOH? | Caustic soda | Baking soda | Washing soda | Bleach
+Brass is an alloy of which two metals? | Copper and zinc | Copper and tin | Iron and carbon | Lead and tin
+What is the atomic number of oxygen? | 8 | 6 | 16 | 7
+What is the chemical formula of ozone? | O3 | O2 | O4 | CO2
+Which non-metal is a good conductor of electricity? | Graphite | Sulfur | Phosphorus | Oxygen
+What gas is produced when zinc reacts with dilute hydrochloric acid? | Hydrogen | Oxygen | Chlorine | Nitrogen
+Which metal is extracted from bauxite? | Aluminium | Copper | Iron | Zinc
+What type of oxide is generally formed when a non-metal reacts with oxygen? | Acidic oxide | Basic oxide | Amphoteric oxide | Neutral salt
+Which metal is commonly used to coat iron to prevent rusting? | Zinc | Tin | Silver | Lead
+What is the chemical formula of the rust commonly formed on iron? | Fe₂O₃·xH₂O | FeO | Fe₃O₄ | Fe₂O₃
+Which non-metal is essential for combustion? | Oxygen | Nitrogen | Hydrogen | Carbon dioxide
+Which metal is the most reactive among these? | Potassium | Copper | Silver | Gold
+What is the usual valency of chlorine in its compounds? | 1 | 2 | 3 | 4
+Which element is present in all organic compounds? | Carbon | Oxygen | Nitrogen | Sulfur
+What is the general formula of alkanes with one or more carbon atoms? | CₙH₂ₙ₊₂ | CₙH₂ₙ | CₙH₂ₙ₋₂ | CₙHₙ
+What type of bond connects carbon atoms in ethane? | Single bond | Double bond | Triple bond | Ionic bond
+What is the simplest alkane? | Methane | Ethane | Propane | Butane
+Which functional group is present in alcohols? | Hydroxyl group | Carboxyl group | Amino group | Aldehyde group
+What is the molecular formula of ethene? | C₂H₄ | C₂H₆ | C₂H₂ | CH₄
+Which hydrocarbon contains a carbon-carbon triple bond? | Ethyne | Ethane | Ethene | Methane
+What is the name of the functional group –COOH? | Carboxyl group | Hydroxyl group | Amino group | Methyl group
+Which process joins small molecules to form a larger molecule? | Polymerization | Combustion | Neutralization | Distillation
+How many carbon atoms are in propane? | Three | One | Two | Four
+In a galvanic cell, oxidation occurs at which electrode? | Anode | Cathode | Salt bridge | Voltmeter
+What is the standard potential of the standard hydrogen electrode? | 0.00 V | 1.00 V | −1.00 V | 0.76 V
+In a galvanic cell, electrons flow through the external circuit from which electrode to which? | Anode to cathode | Cathode to anode | Salt bridge to anode | Cathode to salt bridge
+What is the primary function of a salt bridge in a galvanic cell? | Maintain electrical neutrality by allowing ion migration | Supply electrons to the cathode | Increase the temperature of the cell | Prevent oxidation at the anode
+For the cell reaction Zn(s) + Cu²⁺(aq) → Zn²⁺(aq) + Cu(s), which species is reduced? | Cu²⁺(aq) | Zn(s) | Zn²⁺(aq) | Cu(s)
+Which statement describes an electrolytic cell? | It uses electrical energy to drive a nonspontaneous reaction | It converts chemical energy from a spontaneous reaction into electrical energy | It always has a positive cell potential for the reaction as written | It produces electrons at the cathode by oxidation
+What is the oxidation number of manganese in MnO₄⁻? | +7 | +4 | +6 | +2
+How many moles of electrons are transferred when one mole of Cu²⁺ is reduced to Cu(s)? | 2 mol | 1 mol | 3 mol | 4 mol
+At 298 K, what is the approximate potential of a hydrogen electrode at pH 5 under 1 bar H₂? | −0.296 V vs SHE | +0.296 V vs SHE | −0.059 V vs SHE | 0.000 V vs SHE
+For a reaction with n = 2 and E°cell = +0.30 V at 298 K, what is the approximate standard Gibbs energy change? | −57.9 kJ mol⁻¹ | +57.9 kJ mol⁻¹ | −28.9 kJ mol⁻¹ | +28.9 kJ mol⁻¹
+During electrolysis, what mass of copper is deposited by a charge of 2F from a Cu²⁺ solution? | 1 mol of Cu, approximately 63.5 g | 2 mol of Cu, approximately 127 g | 0.5 mol of Cu, approximately 31.8 g | 1 mol of Cu, approximately 31.8 g
+For a galvanic cell operating spontaneously as written, which sign combination is correct? | Ecell > 0 and ΔG < 0 | Ecell < 0 and ΔG < 0 | Ecell > 0 and ΔG > 0 | Ecell = 0 and ΔG < 0
+At 298 K, what is the approximate slope of a plot of E versus log₁₀Q for a reaction with n = 2? | −0.0296 V per decade | +0.0296 V per decade | −0.0592 V per decade | +0.0592 V per decade
+At 25 °C, what is the approximate pH of a 1.0 × 10⁻⁸ M HCl solution, accounting for water’s autoionization? | 6.98 | 8.00 | 7.00 | 6.00
+Which ion is primarily responsible for the hardness of water that can be removed by boiling? | Ca²⁺ | Na⁺ | Cl⁻ | K⁺
+What is the main chemical reason baking soda releases carbon dioxide when heated? | Sodium hydrogen carbonate decomposes to sodium carbonate, carbon dioxide, and water | Sodium carbonate reacts with oxygen to form carbon dioxide | Sodium hydroxide decomposes to sodium oxide and carbon dioxide | Sodium chloride reacts with water to form carbon dioxide
+Which ingredient in ordinary soap forms insoluble scum in hard water? | The fatty acid anions | The sodium ions | The glycerol molecules | The hydroxide ions
+Why does salt lower the freezing point of water? | Dissolved ions reduce the chemical potential of liquid water relative to ice | Salt releases heat that prevents ice formation | Sodium ions become part of the ice crystal lattice | Chloride ions increase the vapor pressure of water
+In a lead-acid car battery during discharge, what happens at the negative electrode? | Lead is oxidized to lead sulfate | Lead sulfate is reduced to lead | Sulfuric acid is oxidized to oxygen | Lead dioxide is reduced to lead metal
+Which molecule is mainly responsible for the characteristic smell of vinegar? | Ethanoic acid | Ethanol | Methanal | Propanone
+Why does an iron object corrode faster in salt water than in pure water? | Dissolved ions increase the solution’s electrical conductivity | Salt supplies oxygen directly to the iron | Chloride ions prevent the iron from oxidizing | Salt raises water’s freezing point
+What is the principal chemical role of sodium benzoate in many acidic foods? | It inhibits microbial growth, especially by entering cells in its undissociated form | It raises the food’s pH to prevent oxidation | It removes dissolved oxygen by reacting with it | It converts sugars into carbon dioxide
+Which gas is produced when an acid reacts with sodium hydrogen carbonate in an antacid tablet? | Carbon dioxide | Hydrogen | Oxygen | Nitrogen
+What coefficient balances the equation N₂ + H₂ → NH₃? | 3 for H₂ | 1 for H₂ | 2 for H₂ | 4 for H₂
+Which type of reaction occurs when two aqueous ionic compounds exchange ions to form products? | Double-displacement reaction | Synthesis reaction | Decomposition reaction | Combustion reaction
+In the reaction 2KClO₃ → 2KCl + 3O₂, which substance is reduced? | Chlorine in KClO₃ | Oxygen in KClO₃ | Potassium in KClO₃ | Oxygen in O₂
+What is the oxidation number of sulfur in H₂SO₄? | +6 | +4 | +2 | −2
+Which gas is produced when zinc reacts with dilute hydrochloric acid? | Hydrogen | Oxygen | Chlorine | Nitrogen
+Which statement describes a catalyst in a chemical reaction? | It increases the reaction rate without being consumed overall | It increases the amount of product at equilibrium | It raises the activation energy | It is converted completely into products
+What are the coefficients in the balanced equation for the combustion of propane, C₃H₈ + O₂ → CO₂ + H₂O? | 1, 5, 3, 4 | 1, 4, 3, 4 | 2, 7, 6, 8 | 1, 5, 4, 3
+According to the law of conservation of mass, what happens to the total mass in a chemical reaction in a closed system? | It remains constant | It always increases | It always decreases | It becomes zero
+Which change generally increases the rate of a reaction between solid reactants? | Increasing the solid reactant’s surface area | Decreasing the temperature | Decreasing the reactant concentration | Adding a product
+What is the net ionic equation for the reaction between aqueous silver nitrate and sodium chloride? | Ag⁺(aq) + Cl⁻(aq) → AgCl(s) | Na⁺(aq) + NO₃⁻(aq) → NaNO₃(s) | Ag⁺(aq) + NO₃⁻(aq) → AgNO₃(s) | Na⁺(aq) + Cl⁻(aq) → NaCl(s)
+What gas is commonly produced when a metal reacts with a dilute acid? | Hydrogen | Oxygen | Carbon dioxide | Nitrogen
+Which of these metals is the best conductor of electricity? | Silver | Lead | Iron | Tin
+What is the name of the layer that protects aluminium from further corrosion? | Aluminium oxide | Aluminium chloride | Aluminium sulfide | Aluminium carbonate
+Which non-metal is found in all organic compounds? | Carbon | Neon | Argon | Helium
+What type of ion do metals usually form? | Positive ions | Negative ions | Neutral ions | Double negative ions
+Which property is typical of most metals? | They are malleable | They are brittle | They are poor conductors of heat | They are gases at room temperature
+Which subatomic particle determines the identity of an element? | Proton | Neutron | Electron | Nucleus
+How many electrons can occupy the first principal energy level? | 2 | 4 | 8 | 18
+What is the atomic number of an element equal to? | The number of protons in its nucleus | The number of neutrons in its nucleus | The total number of protons and neutrons | The number of occupied electron shells
+Which element is in Group 18 and Period 2 of the periodic table? | Neon | Argon | Fluorine | Helium
+What is the charge of a chloride ion? | −1 | +1 | −2 | 0
+Which pair of atoms represents isotopes of the same element? | Atoms with the same number of protons but different numbers of neutrons | Atoms with different numbers of protons but the same number of neutrons | Atoms with the same mass number but different numbers of protons | Atoms with the same number of electrons but different numbers of protons
+Which element has the electron configuration 1s² 2s² 2p⁶ 3s¹? | Sodium | Magnesium | Neon | Aluminum
+Across a period from left to right, what generally happens to atomic radius? | It decreases | It increases | It remains constant | It first increases, then decreases
+What is the mass number of an atom with 11 protons and 12 neutrons? | 23 | 11 | 12 | 24
+Which group of elements generally has one valence electron and forms ions with a +1 charge? | Group 1 | Group 2 | Group 17 | Group 18
+What is the standard electrode potential of the standard hydrogen electrode? | 0.00 V | 1.00 V | −1.00 V | 0.50 V
+Which particles carry charge through the electrolyte in an electrochemical cell? | Ions | Electrons | Protons only | Neutrons
+In a Daniell cell, which metal electrode loses mass as the cell operates? | Zinc | Copper | Platinum | Silver
+What is the main function of a salt bridge in a galvanic cell? | Maintain electrical neutrality in the half-cells | Supply electrons to the cathode | Increase the electrode surface area | Prevent oxidation at the anode
+If the cell potential is positive under the stated conditions, what does this indicate for the cell reaction as written? | It is spontaneous | It is at equilibrium | It is nonspontaneous | It cannot involve electron transfer
+During electrolysis of molten sodium chloride, what forms at the cathode? | Sodium metal | Chlorine gas | Oxygen gas | Hydrogen gas
+What quantity of electricity passes when a current of 2.0 A flows for 30 seconds? | 60 C | 15 C | 32 C | 120 C
+Which statement correctly describes reduction? | Gain of electrons | Loss of electrons | Gain of protons only | Loss of neutrons
+In the Nernst equation, what happens to cell potential when the reaction quotient increases at constant temperature? | It decreases | It increases | It remains unchanged | It becomes equal to the standard potential
+Which metal is extracted from bauxite by electrolysis of its molten oxide dissolved in cryolite? | Aluminium | Iron | Zinc | Copper
+Which metal is commonly extracted from its sulphide ore by roasting followed by reduction of the oxide with carbon? | Zinc | Sodium | Aluminium | Calcium
+Which metal reacts with steam but not with cold water under ordinary conditions? | Iron | Potassium | Calcium | Sodium
+Which non-metal is used as the cathode material in many dry cells because it conducts electricity? | Graphite | Sulphur | Phosphorus | Diamond
+Which metal is protected from further corrosion by a thin, adherent layer of its oxide? | Aluminium | Iron | Sodium | Calcium
+Which pair of metals can be obtained by electrolysis of their molten chlorides rather than by reduction with carbon? | Sodium and magnesium | Copper and silver | Iron and zinc | Lead and tin
+Which oxide is amphoteric, reacting with both acids and strong bases? | Zinc oxide | Carbon dioxide | Sulphur dioxide | Sodium oxide
+Which non-metal forms a cation in its common ionic compound with hydrogen? | Hydrogen | Oxygen | Chlorine | Nitrogen
+Which metal displaces copper from copper sulphate solution but does not displace zinc from zinc sulphate solution? | Iron | Magnesium | Aluminium | Silver
+Which statement about ionic compounds formed between metals and non-metals is generally correct? | They conduct electricity when molten because their ions can move | They conduct electricity as solids because their ions can move | They have low melting points because the attraction between ions is weak | They are formed by sharing electron pairs in every case
+At constant temperature, what happens to the pressure of a fixed amount of gas when its volume is halved? | It doubles | It halves | It remains unchanged | It becomes four times as large
+Which gas law relates the volume of a fixed amount of gas to its absolute temperature at constant pressure? | Charles’s law | Boyle’s law | Dalton’s law | Graham’s law
+What is the approximate volume of one mole of an ideal gas at 273 K and 1 atm? | 22.4 L | 11.2 L | 44.8 L | 1.00 L
+According to kinetic molecular theory, what is the average kinetic energy of gas particles directly proportional to? | Absolute temperature | Gas pressure | Gas volume | Particle mass
+Which statement best describes gas particles in the kinetic molecular model? | Their own volume is negligible compared with the container’s volume | They remain fixed in an orderly arrangement | They attract one another strongly at all times | They move only when heated
+What is the total pressure of a mixture of nonreacting gases equal to? | The sum of their partial pressures | The product of their partial pressures | The average of their partial pressures | The smallest partial pressure
+At the same temperature and pressure, which gas effuses faster according to Graham’s law? | Hydrogen | Oxygen | Nitrogen | Carbon dioxide
+What phase change occurs when a solid changes directly into a gas? | Sublimation | Condensation | Deposition | Freezing
+During the boiling of a pure liquid at constant pressure, what happens to its temperature? | It remains constant until boiling is complete | It increases steadily | It decreases steadily | It becomes equal to the room temperature
+Which condition is most likely to cause a real gas to deviate from ideal behavior? | High pressure and low temperature | Low pressure and high temperature | Low pressure and low temperature | High temperature and low pressure
+Which type of bond forms when atoms share electron pairs? | Covalent bond | Ionic bond | Metallic bond | Hydrogen bond
+What is the usual charge of a sodium ion? | +1 | −1 | +2 | 0
+Which particle is transferred in the formation of an ionic bond? | Electron | Proton | Neutron | Nucleus
+What is the chemical formula of magnesium oxide? | MgO | Mg₂O | MgO₂ | Mg₂O₃
+How many covalent bonds does a typical carbon atom form? | Four | One | Two | Three
+Which type of bonding holds the atoms together in a copper metal? | Metallic bonding | Ionic bonding | Covalent bonding | Hydrogen bonding
+Which molecule contains a double covalent bond? | O₂ | H₂ | CH₄ | HCl
+What is the shape of a methane molecule? | Tetrahedral | Linear | Trigonal planar | Bent
+Which type of bond is present within a water molecule? | Polar covalent bond | Ionic bond | Metallic bond | Nonpolar covalent bond
+Which state of matter has a definite volume but no definite shape? | Liquid | Gas | Plasma | Vacuum
+What is the SI unit of pressure? | Pascal | Joule | Kelvin | Mole
+Which gas makes up the largest percentage of Earth’s atmosphere? | Nitrogen | Oxygen | Carbon dioxide | Argon
+What happens to the volume of a gas when its temperature increases at constant pressure? | It increases | It decreases | It stays the same | It becomes zero
+Which state of matter has particles that move freely and fill their container? | Gas | Solid | Liquid | Crystal
+What is the boiling point of water at standard atmospheric pressure? | 100 °C | 0 °C | 50 °C | 200 °C
+Which change of state turns a gas into a liquid? | Condensation | Melting | Sublimation | Freezing
+According to Boyle’s law, what happens to a gas’s volume when its pressure increases at constant temperature? | It decreases | It increases | It stays the same | It doubles
+Which of these is a property of solids? | They have a definite shape | They have no definite volume | They fill their container | Their particles are far apart
+What is the name of the change from a solid directly to a gas? | Sublimation | Condensation | Freezing | Melting
+At 25 °C, what is the pH of a 1.0 × 10⁻³ mol L⁻¹ Ba(OH)₂ solution, assuming complete dissociation? | 11.30 | 10.30 | 11.00 | 12.00
+What is the pH of a 0.10 mol L⁻¹ solution of sodium acetate if the Ka of acetic acid is 1.0 × 10⁻⁵? | 8.00 | 5.00 | 9.00 | 7.00
+What volume of 0.20 mol L⁻¹ NaOH is required to neutralize 25.0 mL of 0.10 mol L⁻¹ H₂SO₄ completely? | 25.0 mL | 12.5 mL | 50.0 mL | 10.0 mL
+Which salt gives an acidic aqueous solution because its cation hydrolyses? | NH₄Cl | NaCl | KNO₃ | CH₃COONa
+What is the conjugate base of H₂PO₄⁻ after it donates one proton? | HPO₄²⁻ | H₃PO₄ | PO₄³⁻ | OH⁻
+At 25 °C, what is the pH of a 1.0 × 10⁻⁸ mol L⁻¹ HCl solution when water autoionization is taken into account? | Approximately 6.98 | 8.00 | 7.00 | 6.00
+Which indicator is generally suitable for titrating a weak acid with a strong base? | Phenolphthalein | Methyl orange | Methyl red | Litmus
+What is the oxidation state of sulfur in Na₂S₂O₃, averaged over the two sulfur atoms? | +2 | +4 | +6 | −2
+Which pair forms a buffer solution when mixed in suitable amounts? | NH₃ and NH₄Cl | HCl and NaCl | NaOH and NaCl | HNO₃ and KNO₃
+For a fixed amount of an ideal gas at constant temperature, if its volume is halved, what happens to its pressure? | It doubles | It halves | It becomes four times larger | It remains unchanged
+Which gas has the greatest root-mean-square speed at the same temperature? | Hydrogen | Oxygen | Nitrogen | Carbon dioxide
+At what temperature do real gases approach ideal behavior most closely? | High temperature and low pressure | Low temperature and high pressure | High temperature and high pressure | Low temperature and low pressure
+What is the volume occupied by 1 mol of an ideal gas at 273.15 K and exactly 1 atm? | Approximately 22.4 L | Approximately 11.2 L | Approximately 24.5 L | Approximately 44.8 L
+Which change generally increases the rate of effusion of a gas through a small opening, with other conditions unchanged? | Decreasing its molar mass | Increasing its molar mass | Increasing its pressure only | Decreasing its absolute temperature
+What is the main reason real gases deviate most from ideal behavior at high pressure? | The finite volume of molecules and intermolecular attractions become significant | Molecular collisions become perfectly elastic | Molecules stop moving randomly | The number of molecules decreases
+At the critical temperature of a substance, what is true of its liquid and gas phases? | They become indistinguishable at and above the critical point | The liquid has zero density | The gas condenses at any pressure | The vapor pressure becomes zero
+Which coefficients balance N₂ + H₂ → NH₃? | 1, 3, 2 | 1, 2, 2 | 2, 3, 2 | 1, 3, 3
+What type of reaction occurs when two or more substances combine to form one product? | Synthesis | Decomposition | Single displacement | Combustion
+In the reaction Zn + CuSO₄ → ZnSO₄ + Cu, which element is oxidized? | Zinc | Copper | Sulfur | Oxygen
+Which substance is reduced in 2Mg + O₂ → 2MgO? | Oxygen | Magnesium | Magnesium oxide | Neither reactant
+What are the products of a complete combustion reaction of a hydrocarbon in excess oxygen? | Carbon dioxide and water | Carbon monoxide and hydrogen | Carbon and water | Carbon dioxide and hydrogen
+Which reaction is a decomposition reaction? | 2KClO₃ → 2KCl + 3O₂ | 2Na + Cl₂ → 2NaCl | HCl + NaOH → NaCl + H₂O | Fe + CuSO₄ → FeSO₄ + Cu
+What is the net ionic equation for the reaction of aqueous AgNO₃ and NaCl? | Ag⁺ + Cl⁻ → AgCl(s) | Na⁺ + NO₃⁻ → NaNO₃(s) | Ag⁺ + NO₃⁻ → AgNO₃(s) | Na⁺ + Cl⁻ → NaCl(s)
+In an acid–base neutralization, what do a strong acid and a strong base typically produce? | A salt and water | A metal and hydrogen gas | An acid and oxygen gas | Two insoluble salts
+Which condition is required for a chemical equation to be balanced? | Each element has the same number of atoms on both sides | The coefficients are all equal to one | The reactants and products have the same total mass number | Each side has the same number of molecules
+Which non-metal is a good conductor of electricity in its graphite form? | Carbon | Sulfur | Phosphorus | Oxygen
+What type of oxide is generally formed when a metal reacts with oxygen? | Basic oxide | Acidic oxide | Neutral oxide | Amphoteric oxide
+Which metal is commonly extracted from bauxite? | Aluminium | Copper | Zinc | Iron
+Which metal reacts vigorously with cold water? | Sodium | Copper | Silver | Gold
+What gas is typically released when a reactive metal reacts with a dilute acid? | Hydrogen | Oxygen | Nitrogen | Carbon dioxide
+Which of these metals is the least reactive? | Gold | Magnesium | Zinc | Sodium
+Which non-metal is used in the vulcanization of rubber? | Sulfur | Carbon | Iodine | Nitrogen
+Which metal is coated onto iron to protect it from rusting in galvanization? | Zinc | Tin | Copper | Lead
+At constant temperature, what happens to the volume of a fixed amount of gas when its pressure is doubled? | It is halved | It is doubled | It remains unchanged | It becomes four times larger
+Which gas law relates the pressure of a fixed amount of gas to its absolute temperature at constant volume? | Gay-Lussac’s law | Boyle’s law | Charles’s law | Avogadro’s law
+At constant pressure, what happens to the volume of a fixed amount of gas when its absolute temperature is doubled? | It doubles | It is halved | It remains unchanged | It becomes four times larger
+Which state of matter has a fixed volume but no fixed shape? | Liquid | Solid | Gas | Plasma
+What is the boiling point of a liquid? | The temperature at which its vapor pressure equals the external pressure | The temperature at which its density becomes zero | The temperature at which its particles stop moving | The temperature at which it freezes
+Which statement describes the particles in an ideal gas according to kinetic molecular theory? | Their individual volumes are negligible compared with the container volume | They attract one another strongly at all times | They remain fixed in position | They have no kinetic energy
+What happens to the average kinetic energy of gas particles as their absolute temperature increases? | It increases | It decreases | It remains constant | It becomes zero
+Which change of state converts a gas directly into a solid? | Deposition | Sublimation | Condensation | Melting
+According to Avogadro’s law, equal volumes of gases at the same temperature and pressure contain equal numbers of what? | Particles | Grams | Liters | Atoms only
+What type of bond forms when atoms share electron pairs? | Covalent bond | Ionic bond | Metallic bond | Hydrogen bond
+What type of bond forms when electrons are transferred from one atom to another? | Ionic bond | Covalent bond | Metallic bond | Hydrogen bond
+What is the charge of a proton? | Positive | Negative | Neutral | Variable
+Which particles are shared in a covalent bond? | Electrons | Protons | Neutrons | Nuclei
+What is the chemical formula of sodium chloride? | NaCl | KCl | Na₂O | MgCl₂
+Which element commonly forms two covalent bonds in simple molecules? | Oxygen | Neon | Sodium | Argon
+What type of bond holds metal atoms together in a metal? | Metallic bond | Ionic bond | Covalent bond | Hydrogen bond
+Which pair of elements is most likely to form an ionic compound? | Sodium and chlorine | Carbon and hydrogen | Nitrogen and oxygen | Hydrogen and chlorine
+What is the usual charge of a chloride ion? | −1 | +1 | −2 | +2
+Which subatomic particle determines the atomic number of an element? | Proton | Neutron | Electron | Nucleus
+How many electrons can occupy the first electron shell? | 2 | 8 | 18 | 32
+What is the number of neutrons in a carbon-14 atom? | 8 | 6 | 14 | 20
+Which group of the periodic table contains the noble gases? | Group 18 | Group 1 | Group 17 | Group 2
+Across a period from left to right, how does atomic radius generally change? | It decreases | It increases | It remains constant | It first increases, then remains constant
+Which element has the greatest electronegativity? | Fluorine | Oxygen | Chlorine | Nitrogen
+What do isotopes of the same element have in common? | The same number of protons | The same number of neutrons | The same mass number | The same number of protons and neutrons
+Which element is an alkaline earth metal? | Calcium | Potassium | Aluminum | Chlorine
+What is the charge of an ion formed when a magnesium atom loses two electrons? | +2 | +1 | −1 | −2
+Which pair of compounds are constitutional isomers? | ethanol and dimethyl ether | ethanol and ethene | propane and propene | benzene and cyclohexane
+How many sigma and pi bonds are present in one molecule of ethyne, C₂H₂? | 3 sigma and 2 pi | 2 sigma and 2 pi | 3 sigma and 1 pi | 4 sigma and 1 pi
+What is the hybridization of each carbon atom in benzene? | sp² | sp | sp³ | dsp²
+Which compound gives a positive iodoform test? | butan-2-one | butan-3-one | pentan-3-one | propanal
+How many stereoisomers does 2,3-dichlorobutane have? | 3 | 2 | 4 | 5
+Which species is the strongest Brønsted–Lowry acid? | trifluoroacetic acid | acetic acid | phenol | ethanol
+What is the major product of adding HBr to propene in the absence of peroxides? | 2-bromopropane | 1-bromopropane | 1,2-dibromopropane | propan-2-ol
+Which compound undergoes nucleophilic acyl substitution most readily? | ethanoyl chloride | ethanamide | ethanoic acid | ethyl ethanoate
+Which gas is released when zinc reacts with dilute hydrochloric acid? | Hydrogen | Oxygen | Nitrogen | Carbon dioxide
+What is the product of a neutralization reaction between an acid and a base? | Salt and water | Hydrogen and oxygen | Carbon dioxide and water | Metal and oxygen
+Which type of reaction occurs when two substances combine to form one product? | Synthesis | Decomposition | Combustion | Displacement
+Which gas is required for ordinary combustion? | Oxygen | Nitrogen | Helium | Hydrogen
+What is produced when calcium carbonate decomposes upon heating? | Calcium oxide and carbon dioxide | Calcium and oxygen | Calcium hydroxide and hydrogen | Carbon and water
+Which substance is formed when iron reacts with sulfur? | Iron sulfide | Iron sulfate | Iron oxide | Iron chloride
+What is the usual visible sign when an acid reacts with a carbonate? | Bubbles of carbon dioxide gas | A blue flame | A solid metal deposit | A magnetic field
+In a chemical equation, what does a coefficient placed before a formula indicate? | The number of molecules or formula units | The number of atoms in one element | The charge on an ion | The temperature of the reaction
+Which reaction type involves one element replacing another in a compound? | Single displacement | Synthesis | Decomposition | Neutralization
+For a cell reaction involving n = 2 electrons, what is the value of ΔG° when E°cell = +1.10 V? | −212 kJ mol⁻¹ | +212 kJ mol⁻¹ | −106 kJ mol⁻¹ | +106 kJ mol⁻¹
+At 25 °C, what is the approximate slope of a plot of Ecell versus log₁₀Q for a cell reaction transferring two electrons? | −0.0296 V per decade | +0.0296 V per decade | −0.0592 V per decade | +0.0592 V per decade
+During electrolysis of molten NaCl with inert electrodes, what is produced at the cathode? | Na(l) | Cl₂(g) | H₂(g) | O₂(g)
+Which statement about a salt bridge in a galvanic cell is correct? | Anions migrate toward the anode compartment as oxidation produces cations there | Cations migrate toward the anode compartment to balance the charge from oxidation | Electrons pass through the salt bridge to complete the circuit | The salt bridge supplies electrons to the cathode
+For a galvanic cell operating spontaneously under standard conditions, which pair of signs is correct? | E°cell > 0 and ΔG° < 0 | E°cell < 0 and ΔG° < 0 | E°cell > 0 and ΔG° > 0 | E°cell = 0 and ΔG° < 0
+Which bond forms when one atom transfers electrons to another? | Ionic bond | Covalent bond | Metallic bond | Hydrogen bond
+What is the molecular geometry of methane, CH₄? | Tetrahedral | Trigonal planar | Linear | Bent
+How many shared electron pairs are in a carbon–carbon double bond? | Two | One | Three | Four
+Which molecule has a polar covalent bond but is nonpolar overall? | Carbon dioxide, CO₂ | Water, H₂O | Ammonia, NH₃ | Hydrogen fluoride, HF
+What is the formal charge on nitrogen in the ammonium ion, NH₄⁺? | +1 | 0 | −1 | +2
+Which intermolecular attraction is strongest between water molecules? | Hydrogen bonding | London dispersion forces | Dipole-induced dipole forces | Ion-dipole forces
+What is the electron-pair geometry around the central atom in BF₃? | Trigonal planar | Tetrahedral | Trigonal pyramidal | Linear
+According to molecular orbital theory, what is the bond order of O₂? | 2 | 1 | 1.5 | 3
+Which substance has a giant covalent network structure? | Silicon dioxide, SiO₂ | Sodium chloride, NaCl | Carbon dioxide, CO₂ | Methane, CH₄
+Which molecule has a bent molecular geometry? | SO₂ | CO₂ | BeCl₂ | BF₃
+Which gas makes up the largest fraction of Earth's atmosphere? | Nitrogen | Oxygen | Carbon dioxide | Argon
+What is the change of state from liquid to gas called? | Vaporization | Freezing | Condensation | Deposition
+Which gas law describes the inverse relationship between pressure and volume at constant temperature? | Boyle's law | Charles's law | Avogadro's law | Dalton's law
+At standard atmospheric pressure, what is the boiling point of pure water? | 100 °C | 0 °C | 50 °C | 150 °C
+Which state of matter has a definite shape and a definite volume? | Solid | Liquid | Gas | Plasma
+What is the change of state from gas to liquid called? | Condensation | Sublimation | Melting | Freezing
+Which gas is the main cause of the enhanced greenhouse effect from human activities? | Carbon dioxide | Oxygen | Helium | Neon
+Which layer of the atmosphere contains most of the ozone that absorbs harmful ultraviolet radiation? | Stratosphere | Troposphere | Mesosphere | Thermosphere
+What is the main chemical cause of acid rain? | Sulfur dioxide and nitrogen oxides | Oxygen and hydrogen | Methane and helium | Argon and neon
+Which pollutant is commonly produced by incomplete combustion of fuels? | Carbon monoxide | Carbon dioxide | Nitrogen | Water vapor
+What is the primary cause of eutrophication in lakes? | Excess nutrients such as nitrates and phosphates | Excess dissolved oxygen | Low levels of dissolved salts | Increased atmospheric pressure
+Which gas is commonly released during the decomposition of organic waste in landfills? | Methane | Oxygen | Nitrogen | Ozone
+What does the term biodegradable mean? | Able to be broken down by microorganisms | Able to dissolve only in water | Able to resist all chemical reactions | Able to absorb ultraviolet light
+Which substance is commonly used to neutralize acidic water? | Calcium carbonate | Sodium chloride | Ethanol | Glucose
+Which atmospheric gas is a major contributor to acid rain? | Sulfur dioxide | Hydrogen | Neon | Argon
+What is a common environmental benefit of recycling aluminum? | It reduces the energy needed compared with producing new aluminum | It increases the release of carbon dioxide | It depletes ozone in the stratosphere | It creates more mining waste

@@ -1,0 +1,326 @@
+
+const _groupMetaCache = new Map();
+setInterval(() => _groupMetaCache.clear(), 10 * 60 * 1000);
+
+const https = require("https"); https.globalAgent.keepAlive = false;
+const dns = require("dns"); try { dns.setServers(["8.8.8.8", "1.1.1.1"]); } catch {}
+const _origLog = console.log; console.log = (...a) => { if (typeof a[0] === "string" && a[0].startsWith("Closing session:")) return; _origLog(...a); };
+const fs = require("fs");
+const path = require("path");
+
+process.on("uncaughtException",e=>console.error("Ignored:",e.message));process.on("unhandledRejection",e=>console.error("Ignored:",e.message));
+require("dns").setDefaultResultOrder("ipv4first");
+
+const {
+  default: makeWASocket,
+  useMultiFileAuthState,
+  DisconnectReason,
+  fetchLatestBaileysVersion,
+  Browsers,
+  jidNormalizedUser,
+} = require('@whiskeysockets/baileys');
+const crypto = require('crypto');
+global.crypto = crypto;
+const pino = require('pino');
+const readline = require('readline');
+const config = require('./config');
+const { registry, all, db, saveDb, num } = require('./commands');
+
+const ask = (q) =>
+  new Promise((res) => {
+    const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+    rl.question(q, (a) => { rl.close(); res(a.trim()); });
+  });
+
+const groupCache = new Map();
+async function getGroupMetaFast(sock, jid) {
+  const cached = groupCache.get(jid);
+  if (cached && Date.now() - cached.time < 60000) return cached.data;
+  const meta = await sock.groupMetadata(jid);
+  groupCache.set(jid, { data: meta, time: Date.now() });
+  return meta;
+}
+
+const msgCache = new Map();
+global.msgCache = msgCache;
+function cacheMsg(m) {
+  if (!m?.key?.id) return;
+  msgCache.set(m.key.id, m.message);
+  try {
+    const mm = m.message || {};
+    const vo = mm.viewOnceMessageV2Extension?.message || mm.viewOnceMessageV2?.message || mm.viewOnceMessage?.message;
+    const x = (vo || mm).imageMessage || (vo || mm).videoMessage || (vo || mm).audioMessage;
+    if (vo || x?.viewOnce) console.log("[VO] aaya | mediaKey:", !!x?.mediaKey, "| url:", !!x?.url, "| directPath:", !!x?.directPath);
+  } catch {}
+  if (msgCache.size > 500) msgCache.delete(msgCache.keys().next().value);
+}
+
+async function handle(sock, msg) {
+  if (!msg.message || msg.key.remoteJid === 'status@broadcast') return;
+  const m = msg.message.ephemeralMessage?.message || msg.message;
+    const text =
+    m.conversation || m.extendedTextMessage?.text || m.imageMessage?.caption || m.videoMessage?.caption || '';
+  if (!text) return;
+
+  const from = msg.key.remoteJid;
+  const isGroup = from.endsWith('@g.us');
+  const sender = msg.key.fromMe ? jidNormalizedUser(sock.user.id) : isGroup ? msg.key.participant || '' : from;
+  try { const { handleQuizAnswer } = require("./commands/Test/1_quiz"); if (await handleQuizAnswer(sock, msg)) return; } catch {}
+  const prefix = config.prefix;
+  if (!text.startsWith(prefix) && !(isGroup && db.antilink?.[from])) return;
+  const isOwner = msg.key.fromMe || num(sender) === config.ownerNumber;
+
+  let meta = null, isAdmin = false, isBotAdmin = false;
+  if (isGroup) {
+    meta = await getGroupMetaFast(sock, from);
+    const admins = meta.participants
+      .filter((p) => p.admin)
+      .flatMap((p) => [num(p.id), num(p.jid || ""), num(p.phoneNumber || "")])
+      .filter(Boolean);
+    const senderNums = [num(sender), num(msg.key.participantPn || "")].filter(Boolean);
+    const botNums = [num(sock.user.id), num(sock.user.lid || "")].filter(Boolean);
+    isAdmin = senderNums.some((n) => admins.includes(n)) || isOwner;
+    isBotAdmin = botNums.some((n) => admins.includes(n));
+  }
+  if (db.mode === 'self' && !isOwner) return;
+
+  const body = text.slice(prefix.length).trim();
+  const name = body.split(/\s+/)[0].toLowerCase();
+  const rest = body.slice(name.length).trim();
+  const command = registry.get(name);
+  if (!command) return;
+
+  const info = m.extendedTextMessage?.contextInfo || m.imageMessage?.contextInfo || m.videoMessage?.contextInfo || {};
+  const c = {
+    sock, msg, from, sender, isGroup, isOwner, isAdmin, isBotAdmin, meta, prefix, db, saveDb,
+    text: rest,
+    args: rest ? rest.split(/\s+/) : [],
+    mentioned: info.mentionedJid || [],
+    quotedSender: info.participant,
+    quotedId: info.stanzaId,
+    reply: (t) => sock.sendMessage(from, { text: t }, { quoted: msg }),
+    image: (url, caption = '') => sock.sendMessage(from, { image: { url }, caption }, { quoted: msg }),
+    send: (content) => sock.sendMessage(from, content),
+  };
+
+  if (command.owner && !isOwner) return c.reply('⛔ Ye command sirf owner ke liye hai.');
+  if (command.group && !isGroup) return c.reply('👥 Ye command sirf group mein chalti hai.');
+  if (command.admin && !isAdmin) return c.reply('⛔ Sirf group admins ye use kar sakte hain.');
+  if (command.botAdmin && !isBotAdmin) return c.reply('🤖 Pehle mujhe group admin banao.');
+  if (command.usage && !c.text && !command.optional) {
+    return c.reply(`ℹ️ Use: *${prefix}${command.name} ${command.usage}*`);
+  }
+
+  try {
+    sock.sendPresenceUpdate('composing', from).catch(() => {});
+    await command.fn(c);
+  } catch (e) {
+    console.error(`[${name}]`, e);
+    await c.reply(`❌ Error: ${e.message}`);
+  }
+}
+
+let isStarting = false;
+let activeSock = null;
+async function start() {
+  if (isStarting) return;
+  isStarting = true;
+  if (activeSock) { try { activeSock.ev.removeAllListeners(); activeSock.end(undefined); } catch {} activeSock = null; }
+const number = (process.env.BOT_NUMBER || "923153064231").replace(/\D/g, "");
+  const { state, saveCreds } = await 
+  useMultiFileAuthState('session/' + number)
+  const { version } = await fetchLatestBaileysVersion();
+  const sock = makeWASocket({
+    version,
+    logger: pino({ level: 'silent' }),
+    auth: state,
+    printQRInTerminal: false,
+    browser: Browsers.ubuntu('Chrome'),
+    markOnlineOnConnect: true,
+    generateHighQualityLinkPreview: false,
+    getMessage: async (key) => msgCache.get(key.id) || { conversation: "" },
+    syncFullHistory: true,
+    shouldSyncHistoryMessage: (msg) => msg.syncType === 0 || msg.syncType === 1, connectTimeoutMs: 60000, defaultQueryTimeoutMs: 60000, keepAliveIntervalMs: 30000,
+    cachedGroupMetadata: async (jid) => {
+      if (_groupMetaCache.has(jid)) return _groupMetaCache.get(jid);
+      return undefined;
+    }, mediaUploadTimeoutMs: 60000,
+  });
+
+  if (!sock.authState.creds.registered) {
+    // using top number variable
+    setTimeout(async () => {
+      try {
+        if (sock.authState.creds.registered || global.__pairShown) return;
+        global.__pairShown = true;
+        const code = await sock.requestPairingCode(number);
+        console.log('\n🔑 Pairing code:', code.match(/.{1,4}/g).join('-'));
+        console.log('WhatsApp > Linked Devices > Link with phone number > ye code dalo\n');
+      } catch (e) {
+        console.error('Pairing error:', e.message);
+      }
+    }, 6000);
+  }
+
+  activeSock = sock;
+  global.sock = sock;
+  try { require('./msgtrack')(sock); } catch (e) { console.log('msgtrack error', e.message); }
+  sock.ev.on('creds.update', saveCreds);
+  const _origGroupMeta = sock.groupMetadata.bind(sock);
+  sock.groupMetadata = async (jid) => {
+    if (_groupMetaCache.has(jid)) return _groupMetaCache.get(jid);
+    try {
+      const meta = await _origGroupMeta(jid);
+      if (meta) _groupMetaCache.set(jid, meta);
+      return meta;
+    } catch (e) {
+      if (_groupMetaCache.has(jid)) return _groupMetaCache.get(jid);
+      return { id: jid, subject: "Group", participants: [] };
+    }
+  };
+
+const contactsFile = path.join(__dirname, "contacts.json");
+global.contacts = {};
+global.lidMap = {};
+try {
+  if (fs.existsSync(contactsFile)) {
+    const saved = JSON.parse(fs.readFileSync(contactsFile, "utf8"));
+    global.contacts = saved.contacts || {};
+    global.lidMap = saved.lidMap || {};
+  }
+} catch {}
+let contactSaveTimer = null;
+const saveContacts = () => {
+  if (contactSaveTimer) return;
+  contactSaveTimer = setTimeout(() => {
+    contactSaveTimer = null;
+    fs.writeFile(contactsFile, JSON.stringify({ contacts: global.contacts, lidMap: global.lidMap }), () => {});
+  }, 30000);
+};
+const updateContactEntry = (c) => {
+  if (!c) return;
+  if (c.id) global.contacts[c.id] = { ...(global.contacts[c.id] || {}), ...c };
+  if (c.lid && c.id) {
+    global.lidMap[c.lid] = c.id;
+    global.lidMap[c.id] = c.lid;
+  }
+  if (c.id && c.id.endsWith("@lid") && c.phoneNumber) {
+    const pn = c.phoneNumber.includes("@") ? c.phoneNumber : c.phoneNumber + "@s.whatsapp.net";
+    global.lidMap[c.id] = pn;
+    global.lidMap[pn] = c.id;
+  }
+};
+
+sock.ev.on("messaging-history.set", ({ contacts }) => {
+  if (contacts) { contacts.forEach(updateContactEntry); saveContacts(); }
+});
+
+sock.ev.on("contacts.upsert", (list) => { list.forEach(updateContactEntry); saveContacts(); });
+sock.ev.on("contacts.update", (list) => { list.forEach(updateContactEntry); saveContacts(); });
+sock.ev.on("chats.upsert", (list) => {
+  for (const ch of list) {
+    if (ch.id && (ch.name || ch.pushName)) {
+      global.contacts[ch.id] = { ...(global.contacts[ch.id] || {}), id: ch.id, name: ch.name || global.contacts[ch.id]?.name, notify: ch.pushName || global.contacts[ch.id]?.notify };
+    }
+  }
+  saveContacts();
+});
+require("./anticall")(sock);
+require("./commands/Tools/antidelete").initAntiDelete(sock);
+sock.ev.on("messages.upsert", ({ messages }) => {
+  for (const m of messages || []) {
+    cacheMsg(m);
+    const jid = m.key?.participant || m.key?.remoteJid;
+    const alt = m.key?.participantAlt || m.key?.remoteJidAlt;
+    if (jid && alt) { global.lidMap[jid] = alt; global.lidMap[alt] = jid; }
+    if (!m.key?.fromMe && jid && m.pushName && !jid.endsWith("@g.us")) {
+      global.contacts[jid] = { ...(global.contacts[jid] || {}), id: jid, notify: m.pushName };
+    }
+  }
+});
+
+
+
+
+
+    sock.ev.on('connection.update', async ({ connection, lastDisconnect }) => {
+    if (connection === 'close') console.log("⚠️ Connection closed:", lastDisconnect?.error?.message || lastDisconnect?.error?.output?.statusCode);
+    if (connection === 'open') {
+      isStarting = false;
+      if (!global._printedConn) {
+        global._printedConn = true;
+        console.log("✅ " + config.botName + " Connected & Online!");
+      }
+            try {
+        const meta = await sock.newsletterMetadata("invite", "0029Vb9T7kCLtOjF25NTbH14");
+                // disabled auto-follow loop
+      } catch (e) {
+        console.log("Channel follow error:", e.message);
+      }
+    }
+    if (connection === 'close') {
+      isStarting = false;
+      const code = lastDisconnect?.error?.output?.statusCode;
+      if (code === DisconnectReason.restartRequired || code === 515) { setTimeout(start, 1500); return; }
+      if (code === DisconnectReason.loggedOut || code === 440 || String(lastDisconnect?.error?.message).includes("conflict")) {
+        console.log('Logged out. "session" folder delete karke dobara scan karein.');
+        process.exit(1);
+      } else { try { sock.end(); } catch {} setTimeout(() => start(), 2000); }
+    }
+  });
+
+
+require("./commands/Tools/antidelete").initAntiDelete(sock);
+  sock.ev.on('messages.upsert', async ({ messages, type }) => {
+    try { const { runAntiEngine } = require("./commands/Anti_Control"); runAntiEngine(sock, messages, type); } catch {}
+    if (type !== 'notify' && type !== 'append') return;
+    for (const msg of messages) {
+      // Channel Auto-React (Permanent ID)
+      const myChannelJid = "120363414281687197@newsletter";
+      const emojis = ['❤️', '🔥', '😮', '😢', '🙏', '👍', '🎉', '😈'];
+      
+      if (msg.key.remoteJid === myChannelJid) {
+        try {
+          const randomEmoji = emojis[Math.floor(Math.random() * emojis.length)];
+          const serverId = msg.newsletterServerId || msg.key.id;
+          await sock.newsletterReactMessage(myChannelJid, serverId.toString(), randomEmoji);
+        } catch {}
+      }
+
+      try { await handle(sock, msg); } catch (e) { console.error(e); }
+    }
+  });
+
+
+
+  sock.ev.on('group-participants.update', async ({ id, participants, action }) => {
+    if (action !== 'add' || !db.welcome[id]) return;
+    try {
+      const meta = await sock.groupMetadata(id);
+      for (const p of participants) {
+        const jid = typeof p === 'string' ? p : p.id;
+        await sock.sendMessage(id, { text: `👋 Welcome @${num(jid)} to *${meta.subject}*!`, mentions: [jid] });
+      }
+    } catch (e) { console.error(e); }
+  });
+}
+
+const express = require('express');
+const app = express();
+app.use(express.json());
+
+app.post('/pair', async (req, res) => {
+  const { number } = req.body;
+  if (!number) return res.status(400).send({ error: "Number is required" });
+
+  try {
+    const code = await requestPairingCodeForUser(number);
+    res.send({ code });
+  } catch (err) {
+    res.status(500).send({ error: err.message });
+  }
+});
+
+start().catch(e => console.error("Start Error:", e));
+
+app.listen(3000, () => console.log("API Server running on port 3000"));
