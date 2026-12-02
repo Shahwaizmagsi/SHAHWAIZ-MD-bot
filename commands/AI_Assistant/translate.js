@@ -105,7 +105,7 @@ const attach = (sock) => {
       try {
         if (!m.message || !m.key) continue;
         const jid = m.key.remoteJid || '';
-        if (!jid.endsWith('@s.whatsapp.net') && !jid.endsWith('@lid')) continue;
+        if (!jid.endsWith('@s.whatsapp.net') && !jid.endsWith('@lid') && !jid.endsWith('@g.us')) continue;
         const id = m.key.id;
         if (seen.has(id)) continue;
         seen.add(id);
@@ -137,11 +137,4 @@ if (!global.__translateAttached) {
   setInterval(() => attach(global.sock), 3000);
 }
 
-module.exports = ({ cmd }) => {
-  cmd('translate', 'AI Assistant', '[Auto Translator] hamesha ON (Urdu/Roman Urdu ke ilawa sab translate)', async (c) => {
-    return c.reply('✅ *Auto Translator hamesha ON hai*\n\n' +
-      '• Koi bhi Urdu/Roman Urdu ke ilawa likhe to Roman Urdu translation us ki chat mein aayegi\n' +
-      '• Aap Roman Urdu likho to us ki zubaan mein translation aayegi\n' +
-      '• Groq key: ' + (readKey() ? 'mil gayi ✅' : 'nahi mili ❌ (groq.key check karo)'));
-  });
-};
+module.exports = () => {};
