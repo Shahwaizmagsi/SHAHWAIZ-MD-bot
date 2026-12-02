@@ -4,7 +4,7 @@
   "description": "SHAHWAIZ MD BOT - free WhatsApp bot with 100+ commands",
   "main": "index.js",
   "scripts": {
-    "start": "(nohup bash ./autopush.sh >> autopush.log 2>&1 &); pkill -f \"node index.js\" 2>/dev/null || true; sleep 1; node index.js"
+    "start": "bash ./start.sh"
   },
   "engines": {
     "node": ">\u0018"
