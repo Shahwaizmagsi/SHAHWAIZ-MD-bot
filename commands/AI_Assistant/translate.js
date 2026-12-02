@@ -16,10 +16,23 @@ const readKey = () => {
   return '';
 };
 
+let modelCache = null;
+const pickModels = async (key) => {
+  if (modelCache) return modelCache;
+  try {
+    const r = await fetch('https://api.groq.com/openai/v1/models', { headers: { Authorization: 'Bearer ' + key } });
+    const j = await r.json();
+    let ids = ((j && j.data) || []).map(x => x.id).filter(id => id && !/whisper|guard|tts|playai|embed|orpheus|safeguard/i.test(id));
+    const rank = id => /gpt-oss-20b/i.test(id) ? 0 : /gpt-oss-120b/i.test(id) ? 1 : /qwen/i.test(id) ? 2 : /allam/i.test(id) ? 3 : 4;
+    ids.sort((x, y) => rank(x) - rank(y));
+    if (ids.length) { modelCache = ids.slice(0, 4); return modelCache; }
+  } catch (e) {}
+  return ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+};
 const ask = async (system, user) => {
   const key = readKey();
   if (!key) return '';
-  const models = ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  const models = await pickModels(key);
   for (const model of models) {
     try {
       const ctl = new AbortController();
@@ -30,14 +43,15 @@ const ask = async (system, user) => {
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + key },
         body: JSON.stringify({
           model,
-          temperature: 0.2,
+          temperature: 0.2, ...(/gpt-oss/.test(model) ? { reasoning_effort: 'low' } : {}),
           messages: [{ role: 'system', content: system }, { role: 'user', content: user }],
         }),
       });
       clearTimeout(t);
       const j = await r.json();
       const out = j && j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-      if (out) return out.trim();
+      const clean = (out || '').replace(/<think>[\s\S]*?<\/think>/gi, '').trim();
+      if (clean) return clean;
     } catch (e) {}
   }
   return '';
