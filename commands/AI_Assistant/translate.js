@@ -127,15 +127,13 @@ const handleIn = async (sock, m, jid, text) => {
     if (!r || sameAs(r.tr, text)) return;
   }
   langOf.set(jid, r.lang);
-  if (jid.endsWith('@g.us')) {
-    const gname = await groupName(sock, jid);
-    const p = m.key.participant || '';
-    const who = p.endsWith('@s.whatsapp.net') ? ' (+' + p.split('@')[0] + ')' : '';
-    const head = IN_MARK + ' *Roman Urdu* (' + r.lang + ')\n👥 ' + gname + '\n👤 ' + (m.pushName || 'Unknown') + who + '\n\n';
-    await sock.sendMessage(selfJid(sock), { text: head + r.tr });
-    return;
-  }
-  await sock.sendMessage(jid, { text: IN_MARK + ' *Roman Urdu* (' + r.lang + ')\n\n' + r.tr }, { quoted: m });
+  const isG = jid.endsWith('@g.us');
+  const p = isG ? (m.key.participant || '') : jid;
+  const who = p.endsWith('@s.whatsapp.net') ? ' (+' + p.split('@')[0] + ')' : '';
+  let head = IN_MARK + ' *Roman Urdu* (' + r.lang + ')\n';
+  if (isG) head += '👥 ' + (await groupName(sock, jid)) + '\n';
+  head += '👤 ' + (m.pushName || 'Unknown') + who + '\n\n';
+  await sock.sendMessage(selfJid(sock), { text: head + r.tr });
 };
 
 const handleOut = async (sock, m, jid, text) => {
