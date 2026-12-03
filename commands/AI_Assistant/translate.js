@@ -106,6 +106,16 @@ const parseIn = (out) => {
   return lang && tr ? { lang, tr } : null;
 };
 
+const selfJid = (sock) => (((sock.user && sock.user.id) || '').split(':')[0].split('@')[0]) + '@s.whatsapp.net';
+const gcache = new Map();
+const groupName = async (sock, jid) => {
+  if (gcache.has(jid)) return gcache.get(jid);
+  let n = jid;
+  try { const g = await sock.groupMetadata(jid); n = g.subject || jid; } catch (e) {}
+  gcache.set(jid, n);
+  return n;
+};
+
 const handleIn = async (sock, m, jid, text) => {
   let out = await ask(SYS_IN, text);
   if (out && /^SKIP/i.test(out)) return;
@@ -117,10 +127,19 @@ const handleIn = async (sock, m, jid, text) => {
     if (!r || sameAs(r.tr, text)) return;
   }
   langOf.set(jid, r.lang);
+  if (jid.endsWith('@g.us')) {
+    const gname = await groupName(sock, jid);
+    const p = m.key.participant || '';
+    const who = p.endsWith('@s.whatsapp.net') ? ' (+' + p.split('@')[0] + ')' : '';
+    const head = IN_MARK + ' *Roman Urdu* (' + r.lang + ')\n👥 ' + gname + '\n👤 ' + (m.pushName || 'Unknown') + who + '\n\n';
+    await sock.sendMessage(selfJid(sock), { text: head + r.tr });
+    return;
+  }
   await sock.sendMessage(jid, { text: IN_MARK + ' *Roman Urdu* (' + r.lang + ')\n\n' + r.tr }, { quoted: m });
 };
 
 const handleOut = async (sock, m, jid, text) => {
+  if (jid.endsWith('@g.us')) return;
   const lang = langOf.get(jid);
   if (!lang) return;
   const sys = 'You are a strict translator. Reply only with the translation, nothing else.';
