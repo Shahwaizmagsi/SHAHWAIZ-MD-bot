@@ -68,7 +68,7 @@ cmd('menu', 'General', 'Categories aur commands ki list', (c) => {
   all.forEach((x) => (cats[x.cat] ||= []).push(x));
   // cats['Poetry'] = [];
   // cats['COUNTRIES NAME '] = [];
-  cats['Disorder'] = [];
+  // cats['Disorder'] = [];
   const order = ["general", "ai assistant", "islamic knowledge", "songs", "media", "group", "owner", "sticker & emoji", "fun", "text"];
   const sortedEntries = Object.entries(cats).sort((a, b) => {
     const ia = order.indexOf(a[0].toLowerCase());
