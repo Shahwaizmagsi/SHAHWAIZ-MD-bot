@@ -6,15 +6,15 @@ const CATS = {
   judai: '🥺 Judai', intezar: '⏳ Intezar'
 };
 const SEED = {
-  mohabat: ['Tera naam likha hai dil ki har dhadkan pe,\nbas ek tu hi tu hai meri har dua pe.'],
-  sad: ['Muskurahat ke peeche chupa hai dard bohat,\nlog samjhe khush hoon, hum samjhe nahi.'],
-  sham: ['Sham dhali to teri yaad ne dastak di,\ndil ne kaha aaj phir tanhai achi lagi.'],
-  yaad: ['Tujhe bhoolna chaha to aur yaad aaya,\nye dil tera sauda har baar kar aaya.'],
-  bewafa: ['Wafa ka naam le kar bewafai ki,\nus ne meri mohabat ki rusvai ki.'],
-  urdu: ['Ishq mein har dard bhi ek nemat hai,\nbas dil ko sabr ki aadat chahiye.'],
-  dosti: ['Dost wo nahi jo hansne mein saath de,\ndost wo hai jo ronay se pehle haath de.'],
-  judai: ['Judai ka mausam bhi ajeeb hota hai,\naankhon mein barsaat, dil mein sannata hota hai.'],
-  intezar: ['Intezar mein guzri har raat hai,\nshayad kal woh aa jaye, yehi aas hai.']
+  mohabat: [],
+  sad: [],
+  sham: [],
+  yaad: [],
+  bewafa: [],
+  urdu: [],
+  dosti: [],
+  judai: [],
+  intezar: []
 };
 function load() {
   try { return JSON.parse(fs.readFileSync(DB, 'utf8')); }
@@ -59,7 +59,7 @@ module.exports = ({ cmd }) => {
     if (!arr.length) return c.reply(`${CATS[k]} me abhi poetry nahi hai.`);
     const n = parseInt(a[1]);
     const i = n >= 1 && n <= arr.length ? n - 1 : Math.floor(Math.random() * arr.length);
-    c.reply(box(`${CATS[k]} *POETRY*`, arr[i] + `\n\n_(${i + 1}/${arr.length})_`));
+    c.reply(box(`${CATS[k]} *POETRY*`, arr[i]));
   });
 
   cmd('addpoetry', 'POETRY', 'Poetry add karo (owner)', async (c) => {
