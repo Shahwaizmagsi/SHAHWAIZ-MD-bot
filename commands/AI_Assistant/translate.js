@@ -73,6 +73,9 @@ const STATE_FILE = path.join(process.cwd(), 'translate_state.json');
 let state = { on: true };
 try { state = Object.assign(state, JSON.parse(fs.readFileSync(STATE_FILE, 'utf8'))); } catch (e) {}
 const saveState = () => { try { fs.writeFileSync(STATE_FILE, JSON.stringify(state)); } catch (e) {} };
+let lastTarget = null;
+const targets = new Map();
+const recentOut = new Set();
 const IN_MARK = '🌐';   // incoming translation marker
 const OUT_MARK = '🔁';  // outgoing translation marker
 const langOf = new Map();   // jid -> last foreign language
@@ -133,22 +136,28 @@ const handleIn = async (sock, m, jid, text) => {
   let head = IN_MARK + ' *Roman Urdu* (' + r.lang + ')\n';
   if (isG) head += '👥 ' + (await groupName(sock, jid)) + '\n';
   head += '👤 ' + (m.pushName || 'Unknown') + who + '\n\n';
-  await sock.sendMessage(selfJid(sock), { text: head + r.tr });
+    const note = '\n\n✍️ _Jawab dena ho to isi chat mein Roman Urdu/Urdu likho, main ' + r.lang + ' mein translate kar dunga._';
+  const sent = await sock.sendMessage(selfJid(sock), { text: head + r.tr + note });
+  const tgt = { jid, lang: r.lang, name: m.pushName || 'Unknown' };
+  lastTarget = tgt;
+  if (sent && sent.key && sent.key.id) { targets.set(sent.key.id, tgt); if (targets.size > 300) targets.delete(targets.keys().next().value); }
 };
 
-const handleOut = async (sock, m, jid, text) => {
-  if (jid.endsWith('@g.us')) return;
-  const lang = langOf.get(jid);
-  if (!lang) return;
-  const sys = 'You are a strict translator. Reply only with the translation, nothing else.';
-  const user =
-    'Target language: ' + lang + '.\n' +
-    'Text from the owner: ' + text + '\n' +
-    'If this text is NOT Urdu/Roman Urdu (already in ' + lang + ' or another language), reply exactly: SKIP. ' +
-    'Otherwise reply ONLY with the translation in ' + lang + ' using its normal script.';
+const handleSelf = async (sock, m, jid, text) => {
+  const ctx = (m.message && m.message.extendedTextMessage && m.message.extendedTextMessage.contextInfo) || {};
+  const t = (ctx.stanzaId && targets.get(ctx.stanzaId)) || lastTarget;
+  if (!t) {
+    await sock.sendMessage(jid, { text: IN_MARK + ' Abhi koi target nahi. Pehle kisi ka message aane do ya *.tl <language>* likho (jaise .tl arabic).' });
+    return;
+  }
+  const sys = 'You are a strict, fast translator. Reply only with the translation, nothing else.';
+  const user = 'Target language: ' + t.lang + '.\nText (Urdu or Roman Urdu): ' + text + '\nTranslate it into ' + t.lang + ' using its normal script. Reply ONLY with the translation.';
   const out = await ask(sys, user);
-  if (!out || /^SKIP/i.test(out)) return;
-  await sock.sendMessage(jid, { text: OUT_MARK + ' *' + lang + '*\n\n' + out }, { quoted: m });
+  if (!out) { await sock.sendMessage(jid, { text: IN_MARK + ' Translation nahi ho saki, dobara likho.' }); return; }
+  recentOut.add(out);
+  if (recentOut.size > 200) recentOut.delete(recentOut.values().next().value);
+  await sock.sendMessage(jid, { text: OUT_MARK + ' *' + t.lang + '* ← ' + t.name + ' ko bhejo 👇' });
+  await sock.sendMessage(jid, { text: out });
 };
 
 const attach = (sock) => {
@@ -176,12 +185,19 @@ const attach = (sock) => {
         if (text.startsWith(IN_MARK) || text.startsWith(OUT_MARK)) continue;
 
         const me = ((sock.user && sock.user.id) || '').split(':')[0].split('@')[0];
-        if (me && jid.startsWith(me)) continue; // apni self chat
+        const lidn = (((sock.user && sock.user.lid) || '').split(':')[0].split('@')[0]);
+        const isSelf = (me && jid.startsWith(me)) || (lidn && jid.startsWith(lidn));
+        if (isSelf) {
+          const bid = m.key.id || '';
+          if (m.key.fromMe && !bid.startsWith('3EB0') && bid.length <= 32 && text.length <= 600 && !recentOut.has(text)) {
+            chain.set(jid, (chain.get(jid) || Promise.resolve()).then(() => handleSelf(sock, m, jid, text)).catch(() => {}));
+          }
+          continue;
+        }
 
         const prev = chain.get(jid) || Promise.resolve();
-        const job = m.key.fromMe
-          ? () => handleOut(sock, m, jid, text)
-          : () => handleIn(sock, m, jid, text);
+        if (m.key.fromMe) continue;
+        const job = () => handleIn(sock, m, jid, text);
         chain.set(jid, prev.then(job).catch(() => {}));
       } catch (e) {}
     }
@@ -201,5 +217,11 @@ module.exports = ({ cmd }) => {
     if (a === 'off') { state.on = false; saveState(); return c.reply('🔕 *Translate OFF*'); }
     return c.reply('🌐 *Translate:* ' + (state.on ? 'ON ✅' : 'OFF 🔕') + '\n\nUse: .translate on / .translate off');
   });
+  cmd('tl', 'AI Assistant', '[Translator] .tl <language> = jawab ki zubaan chuno', async (c) => {
+    if (!(c.msg && c.msg.key && c.msg.key.fromMe)) return;
+    const l = (c.text || '').trim();
+    if (!l) return c.reply(IN_MARK + ' Target: ' + (lastTarget ? lastTarget.lang + ' (' + lastTarget.name + ')' : 'koi nahi') + '\n\nUse: .tl arabic');
+    lastTarget = { jid: null, lang: l, name: 'manual' };
+    return c.reply(IN_MARK + ' Ab jawab *' + l + '* mein translate hoga. Roman Urdu/Urdu likho.');
+  });
 };
-
