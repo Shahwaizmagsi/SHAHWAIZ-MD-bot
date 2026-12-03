@@ -66,8 +66,8 @@ const trim = (s, n = 900) => (s.length > n ? s.slice(0, n) + '…' : s);
 cmd('menu', 'General', 'Categories aur commands ki list', (c) => {
   const cats = {};
   all.forEach((x) => (cats[x.cat] ||= []).push(x));
-  cats['Poetry'] = [];
-  cats['COUNTRIES NAME '] = [];
+  // cats['Poetry'] = [];
+  // cats['COUNTRIES NAME '] = [];
   cats['Disorder'] = [];
   const order = ["general", "ai assistant", "islamic knowledge", "songs", "media", "group", "owner", "sticker & emoji", "fun", "text"];
   const sortedEntries = Object.entries(cats).sort((a, b) => {
