@@ -1,89 +1,103 @@
-const { downloadContentFromMessage } = require("@whiskeysockets/baileys");
+const { downloadContentFromMessage, BufferJSON } = require("@whiskeysockets/baileys");
+const fs = require("fs");
+const store = require("path").join(__dirname, "../../status_cache.json");
+const cache = global.statusCache || (global.statusCache = new Map());
+
+try {
+  for (const [k, v] of JSON.parse(fs.readFileSync(store, "utf8"), BufferJSON.reviver)) {
+    cache.set(k, v);
+  }
+} catch {}
+
+function watch(sock) {
+  if (!sock?.ev || sock.__statusWatch) return;
+  sock.__statusWatch = true;
+  sock.ev.on("messages.upsert", ({ messages }) => {
+    for (const x of messages) {
+      if (x.key?.remoteJid !== "status@broadcast" || !x.message) continue;
+      cache.set(x.key.id, x.message);
+      fs.writeFile(store, JSON.stringify([...cache], BufferJSON.replacer), () => {});
+      if (cache.size > 300) cache.delete(cache.keys().next().value);
+    }
+  });
+}
+
+const unwrap = (msg) => {
+  if (!msg) return {};
+  return (
+    msg.ephemeralMessage?.message ||
+    msg.viewOnceMessage?.message ||
+    msg.viewOnceMessageV2?.message ||
+    msg.viewOnceMessageV2Extension?.message ||
+    msg.documentWithCaptionMessage?.message ||
+    msg
+  );
+};
 
 module.exports = ({ cmd }) => {
-  const saveStatusHandler = async (c) => {
-    const sock = c.sock || global.sock;
-    const m = c.msg?.message?.ephemeralMessage?.message || c.msg?.message || {};
-    const contextInfo =
-      m.extendedTextMessage?.contextInfo ||
-      m.imageMessage?.contextInfo ||
-      m.videoMessage?.contextInfo ||
-      {};
+  if (!global.statusTimer) {
+    global.statusTimer = setInterval(() => watch(global.sock), 3000);
+  }
 
-    const quoted = contextInfo.quotedMessage;
-    if (!quoted) {
-      return c.reply("📥 Kisi ke *WhatsApp Status* par reply karke *.savestatus* likhein!");
+  const handler = async (c) => {
+    const sock = c.sock || global.sock;
+    watch(sock);
+    const m = unwrap(c.msg?.message);
+    const info = m.extendedTextMessage?.contextInfo || {};
+
+    if (!info.quotedMessage) {
+      return c.reply("📥 Status par reply karke *.save* likhein!");
     }
 
-    // Unwrap ephemeral/viewOnce status if nested
-    const qMsg =
-      quoted.ephemeralMessage?.message ||
-      quoted.viewOnceMessage?.message ||
-      quoted.viewOnceMessageV2?.message ||
-      quoted;
-
-    const senderJid = contextInfo.participant || c.sender || "";
-    const senderNum = senderJid ? senderJid.split("@")[0] : "Unknown";
+    const q = unwrap(cache.get(info.stanzaId) || info.quotedMessage);
+    const jid = info.participant || c.sender || "";
+    const from = `✅ *Status Saved!*\n👤 @${jid.split("@")[0]}`;
+    const mentions = jid ? [jid] : [];
 
     try {
-      // 1. Image Status
-      if (qMsg.imageMessage) {
-        const stream = await downloadContentFromMessage(qMsg.imageMessage, "image");
+      for (const type of ["image", "video"]) {
+        const media = q[type + "Message"];
+        if (!media) continue;
+
+        if (!media.url && !media.directPath) {
+          return c.reply("⚠️ Is status ka media nahi mila. Naye status par try karein.");
+        }
+
         const chunks = [];
+        const stream = await downloadContentFromMessage(media, type);
         for await (const chunk of stream) chunks.push(chunk);
         const buffer = Buffer.concat(chunks);
+        const caption = media.caption ? `${from}\n📝 ${media.caption}` : from;
 
-        const cap = qMsg.imageMessage.caption ? `\n📝 *Caption:* ${qMsg.imageMessage.caption}` : "";
+        for (let attempt = 1; attempt <= 2; attempt++) {
+          try {
+            return await sock.sendMessage(
+              c.from,
+              { [type]: buffer, caption, mentions },
+              { quoted: c.msg }
+            );
+          } catch (uploadErr) {
+            if (attempt === 2) throw uploadErr;
+            await new Promise((r) => setTimeout(r, 2000));
+          }
+        }
+      }
+
+      const text = q.extendedTextMessage?.text || q.conversation;
+      if (text) {
         return await sock.sendMessage(
           c.from,
-          {
-            image: buffer,
-            caption: `✅ *Status Saved!*\n👤 *From:* @${senderNum}${cap}`,
-            mentions: senderJid ? [senderJid] : []
-          },
+          { text: `${from}\n\n💬 ${text}`, mentions },
           { quoted: c.msg }
         );
       }
 
-      // 2. Video Status
-      if (qMsg.videoMessage) {
-        const stream = await downloadContentFromMessage(qMsg.videoMessage, "video");
-        const chunks = [];
-        for await (const chunk of stream) chunks.push(chunk);
-        const buffer = Buffer.concat(chunks);
-
-        const cap = qMsg.videoMessage.caption ? `\n📝 *Caption:* ${qMsg.videoMessage.caption}` : "";
-        return await sock.sendMessage(
-          c.from,
-          {
-            video: buffer,
-            mimetype: "video/mp4",
-            caption: `✅ *Status Saved!*\n👤 *From:* @${senderNum}${cap}`,
-            mentions: senderJid ? [senderJid] : []
-          },
-          { quoted: c.msg }
-        );
-      }
-
-      // 3. Text Status
-      const textStatus = qMsg.extendedTextMessage?.text || qMsg.conversation;
-      if (textStatus) {
-        return await sock.sendMessage(
-          c.from,
-          {
-            text: `✅ *Text Status Saved!*\n👤 *From:* @${senderNum}\n\n💬 ${textStatus}`,
-            mentions: senderJid ? [senderJid] : []
-          },
-          { quoted: c.msg }
-        );
-      }
-
-      return c.reply("⚠️ Yeh status format support nahi karta (sirf Photo, Video aur Text status save hote hain).");
+      return c.reply("⚠️ Sirf photo, video aur text status save hote hain.");
     } catch (err) {
-      return c.reply("❌ Status save karne mein error aaya: " + err.message);
+      return c.reply("❌ Error: " + err.message);
     }
   };
 
-  cmd("savestatus", "Media", "Kisi ke status par reply karke save karein", saveStatusHandler);
-  cmd("save", "Media", "Status save karne ka shortcut command", saveStatusHandler);
+  cmd("savestatus", "Media", "Status save karein", handler);
+  cmd("save", "Media", "Status save shortcut", handler);
 };

@@ -1,0 +1,41 @@
+{
+ "sites": {
+  "css-current-affairs": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-currentaffairs-css-exams-1412"
+  ],
+  "css-general-science": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-generalscience&ability-css-exams-1453"
+  ],
+  "css-public-administration": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-publicadministration-css-exams-1442"
+  ],
+  "css-political-science": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-politicalscience-css-exams-1440"
+  ],
+  "css-international-law": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-internationallaw-css-exams-1425"
+  ],
+  "css-governance": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-governance&publicpolicies-css-exams-1422"
+  ],
+  "css-computer-science": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-cs-css-exams-1408"
+  ],
+  "css-physics": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-physics-css-exams-1439"
+  ],
+  "css-chemistry": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-chemistry-css-exams-1407"
+  ],
+  "css-constitutional-law": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-constitutionallaw-css-exams-1410"
+  ],
+  "css-criminology": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-criminology-css-exams-1411"
+  ],
+  "css-business-administration": [
+   "https://www.eduvision.edu.pk/exam/fpsc-islamabad-business-css-exams-1406"
+  ]
+ },
+ "done": {}
+}

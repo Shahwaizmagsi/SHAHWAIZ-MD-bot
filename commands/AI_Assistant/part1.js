@@ -73,11 +73,6 @@ const generateImageBuf = async (prompt, model = "flux") => {
 module.exports = ({ cmd }) => {
   // 1. PHOTO GENERATOR (5)
   const photoCmds = [
-    ["fluxai", "Flux Pro Photo Generator", "flux", "ultra realistic portrait photography, 8k, detailed, "],
-    ["sdxl", "SDXL HD Photo Generator", "turbo", "high quality digital art, sharp focus, "],
-    ["animeai", "Anime Art Generator", "flux", "anime style illustration, vibrant colors, "],
-    ["logoai", "AI Logo Maker", "flux", "minimalist modern vector logo design, clean background, "],
-    ["aiimg", "AI Image Generator", "flux", ""]
   ];
 
   for (const [name, desc, model, prefix] of photoCmds) {
@@ -97,9 +92,6 @@ module.exports = ({ cmd }) => {
 
   // 2. VIDEO GENERATOR (3)
   const videoCmds = [
-    ["flowai", "Google Flow AI Video Generator"],
-    ["vidai", "AI Text-to-Video Clip Generator"],
-    ["soraai", "Sora Style Cinematic Video Generator"]
   ];
 
   for (const [name, desc] of videoCmds) {

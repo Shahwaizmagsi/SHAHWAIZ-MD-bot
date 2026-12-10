@@ -13,12 +13,21 @@ const getBin = (name) => {
   return fs.existsSync(p) ? p : name;
 };
 
-const runCmd = (bin, args, timeout = 45000) => new Promise((resolve, reject) => {
+const rawCmd = (bin, args, timeout = 45000) => new Promise((resolve, reject) => {
   execFile(bin, args, { timeout }, (err, stdout, stderr) => {
     if (err) return reject(new Error((err.killed ? "Download time out ho gaya (net slow), dobara try karo" : (stderr || err.message || "")).split("\n").filter(Boolean).pop()));
     resolve(stdout.trim());
   });
 });
+
+const pending = new Map();
+const runCmd = (bin, args, timeout) => {
+  const out = args[args.indexOf("-o") + 1];
+  if (!pending.has(out)) {
+    pending.set(out, rawCmd(bin, args, timeout).finally(() => pending.delete(out)));
+  }
+  return pending.get(out);
+};
 
 function buildLoadingBox(percent) {
   const totalBlocks = 10;
@@ -57,33 +66,22 @@ async function animateSecondBox(sock, chatId, loaderMsg, state) {
 }
 
 function buildVideoCaption(info, fallbackQuery) {
-  const title = info?.title || fallbackQuery;
-  const singer = info?.author?.name || "Unknown Artist";
-  const uploaded = info?.ago || "YouTube Official";
-  const duration = info?.timestamp || "N/A";
-  const views = info?.views ? info.views.toLocaleString() : "N/A";
-
-  return `┏━━━━━━━━━━━━━━━━━━━━━━━━┓
-   👑 *𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙-𝐌𝐃 𝐁𝐎𝐓* 👑
-┗━━━━━━━━━━━━━━━━━━━━━━━━┛
-
-╭─「 🎬 *𝐕𝐈𝐃𝐄𝐎 𝐃𝐄𝐓𝐀𝐈𝐋𝐒* 」─╮
-│
-│ 🎵 *𝐒𝐨𝐧𝐠 / 𝐓𝐢𝐭𝐥𝐞:* ${title}
-│ 🎤 *𝐒𝐢𝐧𝐠𝐞𝐫 / 𝐂𝐡𝐚𝐧𝐧𝐞𝐥:* ${singer}
-│ 📅 *𝐘𝐨𝐮𝐓𝐮𝐛𝐞 𝐔𝐩𝐥𝐨𝐚𝐝:* ${uploaded}
-│ ⏱️ *𝐃𝐮𝐫𝐚𝐭𝐢𝐨𝐧:* ${duration}
-│ 👁️ *𝐕𝐢𝐞𝐰𝐬:* ${views}
-│
-╰────────────────────────╯
-
-╭─「 ⚡ *𝐁𝐎𝐓 𝐈𝐍𝐅𝐎* 」─╮
-│
-│ 👑 *𝐎𝐰𝐧𝐞𝐫:* 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙 𝐁𝐇𝐀𝐈𝐈 🔥
-│ 🤖 *𝐁𝐨𝐭:* 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙-𝐌𝐃 𝐁𝐎𝐓 🚀
-│ ✨ *𝐐𝐮𝐚𝐥𝐢𝐭𝐲:* Ultra Fast HD 💎
-│
-╰────────────────────────╯`;
+  const id = info?.videoId;
+  const typed = String(fallbackQuery).match(/https?:\/\/\S+/)?.[0];
+  const link = info?.url || (id ? "https://youtube.com/watch?v=" + id : typed || "N/A");
+  return [
+    "╭───〔 📥 *ᴠɪᴅᴇᴏ ᴅᴇᴛᴀɪʟs* 〕───⊷",
+    "┃ 📌 *ᴛɪᴛʟᴇ* ➜ " + (info?.title || fallbackQuery),
+    "┃ 👤 *ᴄʜᴀɴɴᴇʟ* ➜ " + (info?.author?.name || "Unknown"),
+    "┃ ⏱️ *ᴅᴜʀᴀᴛɪᴏɴ* ➜ " + (info?.timestamp || "N/A"),
+    "┃ 👁️ *ᴠɪᴇᴡs* ➜ " + (info?.views?.toLocaleString() || "N/A"),
+    "┃ 📅 *ᴜᴘʟᴏᴀᴅᴇᴅ* ➜ " + (info?.ago || "N/A"),
+    "┃ 🔗 *ʟɪɴᴋ* ➜ " + link,
+    "╰──────────────────⊷",
+    "",
+    "▎👑 *ᴏᴡɴᴇʀ:* SHAHWAIZ BHAII",
+    "▎✨ _ᴘᴏᴡᴇʀᴇᴅ ʙʏ SHAHWAIZ-MD_"
+  ].join("\n");
 }
 
 module.exports = ({ cmd }) => {
@@ -112,12 +110,10 @@ module.exports = ({ cmd }) => {
 
     try {
       // Box 1: SYSTEM FAST
-      await c.reply(statusMsg);
+      Promise.resolve(c.reply(statusMsg)).catch(() => {});
 
       // Box 2: 10% -> 100% Loading Box (Dono ke beech mein)
-      const loaderMsg = await sock.sendMessage(chatId, {
-        text: buildLoadingBox(10)
-      }, { quoted });
+      const loaderMsg = null;
 
       const state = { done: false, ok: false };
       const animPromise = animateSecondBox(sock, chatId, loaderMsg, state);
@@ -162,7 +158,7 @@ module.exports = ({ cmd }) => {
               "--force-ipv4",
               "--no-playlist",
               "--no-warnings",
-              "-f", "bestaudio[ext=m4a]/bestaudio", "--socket-timeout", "20", "--retries", "3", "-N", "4",
+              "-f", "140/bestaudio[ext=m4a][acodec^=mp4a]/bestaudio[ext=m4a]", "--socket-timeout", "20", "--retries", "3", "-N", "4",
               "--max-filesize", "16M",
               "-o", outM4a
             ], 150000);
@@ -178,7 +174,7 @@ module.exports = ({ cmd }) => {
               "--no-playlist",
               "--no-warnings",
               "-f", "b[height<=360][ext=mp4]/bv*[height<=360][ext=mp4]+ba[ext=m4a]/b[height<=360]/bv*+ba/b",
-              "--merge-output-format", "mp4",
+              "--merge-output-format", "mp4", "-N", "4",
               "--max-filesize", "20M",
               "-o", outMp4
             ], 150000);
@@ -191,12 +187,13 @@ module.exports = ({ cmd }) => {
       // Jab tak 100% box aur download dono complete na hon, intezar karein
       let result;
       try { result = await downloadPromise; state.ok = true; } finally { state.done = true; }
-      await animPromise;
+      animPromise.catch(() => {});
 
+      const sendBuf = async (m) => { let le; for (let t = 0; t < 3; t++) { try { return await sock.sendMessage(chatId, m, { quoted }); } catch (e) { le = e; await new Promise(r => setTimeout(r, 2500)); } } throw le; };
       if (result.type === "audio") {
-        await sock.sendMessage(chatId, { audio: { url: result.url }, mimetype: "audio/mp4", ptt: false }, { quoted });
+        try { await sendBuf({ audio: fs.readFileSync(result.url), mimetype: "audio/mp4", ptt: false }); } catch (e1) { console.error("SONG_SEND_ERR:", e1 && (e1.stack || e1.message || e1)); await sendBuf({ document: fs.readFileSync(result.url), mimetype: "audio/mp4", fileName: "song.m4a" }); }
       } else {
-        await sock.sendMessage(chatId, { video: { url: result.url }, caption: result.caption }, { quoted });
+        await sendBuf({ video: fs.readFileSync(result.url), caption: result.caption });
       }
     } catch (err) {
       const isTimeout = /time ?out|timed out/i.test(err.message || "");
@@ -219,7 +216,6 @@ module.exports = ({ cmd }) => {
     }
   };
 
-  cmd("song", "Media", "Fast Song Downloader", (c) => handleMedia(c, "song"));
   cmd("playvideo", "Media", "Fast Video Downloader", (c) => handleMedia(c, "playvideo"));
   cmd("video", "Media", "Fast Video Downloader", (c) => handleMedia(c, "playvideo"));
 };

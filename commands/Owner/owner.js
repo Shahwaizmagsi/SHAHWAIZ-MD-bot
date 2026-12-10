@@ -1,28 +1,26 @@
-function decodeQP(str) {
-  if (!str || typeof str !== "string") return str;
-  if (!/=[0-9A-Fa-f]{2}/.test(str)) return str.replace(/^=+|=+$/g, "");
-  try {
-    const cleaned = str.replace(/=(?:\r?\n|\s)+/g, "").replace(/=+$/, "");
-    const bytes = [];
-    for (let i = 0; i < cleaned.length; i++) {
-      if (cleaned[i] === "=" && /^[0-9A-Fa-f]{2}$/.test(cleaned.slice(i + 1, i + 3))) {
-        bytes.push(parseInt(cleaned.slice(i + 1, i + 3), 16));
-        i += 2;
-      } else {
-        bytes.push(cleaned.charCodeAt(i));
-      }
-    }
-    return Buffer.from(bytes).toString("utf8").replace(/\uFFFD/g, "");
-  } catch {
-    return str;
-  }
-}
-
 module.exports = ({ cmd, db, saveDb }) => {
   const { exec } = require("child_process");
   const fs = require("fs");
   const path = require("path");
-  const config = require("../../config");
+  const { prepareWAMessageMedia, BufferJSON } = require("@whiskeysockets/baileys");
+
+  const imgPath = path.join(__dirname, "../../shahwaiz.png");
+  const mediaCacheFile = path.join(__dirname, "../../data/owner_media.json");
+  const cachedImg = fs.existsSync(imgPath) ? fs.readFileSync(imgPath) : null;
+
+  let uploadedMedia = null;
+  try {
+    if (fs.existsSync(mediaCacheFile)) {
+      uploadedMedia = JSON.parse(fs.readFileSync(mediaCacheFile, "utf8"), BufferJSON.reviver);
+    }
+  } catch {}
+
+  const saveMediaCache = (data) => {
+    try {
+      fs.mkdirSync(path.dirname(mediaCacheFile), { recursive: true });
+      fs.writeFileSync(mediaCacheFile, JSON.stringify(data, BufferJSON.replacer));
+    } catch {}
+  };
 
   const checkOwner = (c) => {
     if (c.isOwner || c.msg?.key?.fromMe) return true;
@@ -32,13 +30,12 @@ module.exports = ({ cmd, db, saveDb }) => {
 
   cmd("owner", "Owner", "Bot Owner ki details", async (c) => {
     const { all } = require("../../commands");
-    const imgPath = path.join(__dirname, "../../shahwaiz.png");
     const up = Math.floor(process.uptime());
     const d = Math.floor(up / 86400);
     const h = Math.floor((up % 86400) / 3600);
     const m = Math.floor((up % 3600) / 60);
     const s = up % 60;
-    const uptimeStr = d + "d " + h + "h " + m + "m " + s + "s";
+    const uptimeStr = `${d}d ${h}h ${m}m ${s}s`;
     const modeStr = db.selfMode ? "private" : "public";
     const timeStr = new Date().toLocaleTimeString("en-US", { timeZone: "Asia/Karachi", hour12: true });
     const totalCmds = typeof all === "function" ? all().length : (Array.isArray(all) ? all.length : 0);
@@ -74,30 +71,52 @@ module.exports = ({ cmd, db, saveDb }) => {
     };
 
     try {
-      if (fs.existsSync(imgPath) && c.sock && c.from) {
-        try {
-          await c.sock.sendMessage(c.from, {
-            image: fs.readFileSync(imgPath),
-            caption: caption,
-            contextInfo: channelContext
-          });
-        } catch (mediaErr) {
-          // Agar internet slow ho ya media upload fail ho to sirf text bhej dega
-          await c.sock.sendMessage(c.from, {
-            text: caption,
-            contextInfo: channelContext
-          });
+      if (cachedImg && c.sock && c.from) {
+        if (!uploadedMedia) {
+          uploadedMedia = await prepareWAMessageMedia(
+            { image: cachedImg },
+            { upload: c.sock.waUploadToServer }
+          );
+          saveMediaCache(uploadedMedia);
         }
-      } else if (c.sock && c.from) {
-        await c.sock.sendMessage(c.from, {
-          text: caption,
-          contextInfo: channelContext
-        });
-      } else {
-        await c.reply(caption);
+        try {
+          return await c.sock.relayMessage(
+            c.from,
+            {
+              imageMessage: {
+                ...uploadedMedia.imageMessage,
+                caption,
+                contextInfo: channelContext
+              }
+            },
+            {}
+          );
+        } catch {
+          // Agar purana cache expire ho gaya ho to naya upload karke save karega
+          uploadedMedia = await prepareWAMessageMedia(
+            { image: cachedImg },
+            { upload: c.sock.waUploadToServer }
+          );
+          saveMediaCache(uploadedMedia);
+          return await c.sock.relayMessage(
+            c.from,
+            {
+              imageMessage: {
+                ...uploadedMedia.imageMessage,
+                caption,
+                contextInfo: channelContext
+              }
+            },
+            {}
+          );
+        }
       }
-    } catch (err) {
-      await c.reply(caption);
+      return await c.reply(caption);
+    } catch {
+      if (c.sock && c.from) {
+        return await c.sock.sendMessage(c.from, { text: caption, contextInfo: channelContext });
+      }
+      return await c.reply(caption);
     }
   });
 
@@ -174,7 +193,7 @@ module.exports = ({ cmd, db, saveDb }) => {
     for (const gid of gids) {
       try {
         await c.sock.sendMessage(gid, { text: `📢 *OWNER BROADCAST*\n━━━━━━━━━━━━━━━━━━\n${c.text}` });
-        await new Promise(r => setTimeout(r, 800));
+        await new Promise((r) => setTimeout(r, 800));
       } catch {}
     }
     await c.reply("✅ Tamam groups mein broadcast mukammal ho gaya!");
@@ -194,9 +213,8 @@ module.exports = ({ cmd, db, saveDb }) => {
     if (!checkOwner(c)) return;
     if (!c.text) return c.reply("❌ Command likhein. *Misal:* .shell uptime");
     exec(c.text, { timeout: 15000 }, (err, stdout, stderr) => {
-      const out = (stdout || stderr || (err ? err.message : "✅ Done (No Output)"));
+      const out = stdout || stderr || (err ? err.message : "✅ Done (No Output)");
       c.reply("💻 *Terminal Output:*\n```\n" + out.slice(0, 3500) + "\n```");
     });
   });
 };
-

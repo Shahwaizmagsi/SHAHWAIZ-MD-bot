@@ -59,31 +59,7 @@ module.exports = ({ cmd }) => {
     return { target, mappedJid };
   };
 
-  cmd("savename", "Media", "Kisi bhi contact ka saved naam set karein", async (c) => {
-    const sock = c.sock || global.sock;
-    const rawText = (c.text || c.q || (c.body || "").replace(/^\.\S+\s*/i, "")).trim();
-    if (!rawText) {
-      return c.reply("📝 *Istemaal:* Kisi ki chat mein likhein:\n`.savename بد لحاظ لڑکی`\nYa group mein reply karke:\n`.savename Ali`");
-    }
-
-    const { target, mappedJid } = await resolveTargetAndJid(sock, c, false);
-    if (!target || target.endsWith("@g.us")) {
-      return c.reply("❌ Group mein kisi ke message par reply karke `.savename Naam` likhein.");
-    }
-
-    global.contacts = global.contacts || {};
-    global.lidMap = global.lidMap || {};
-
-    global.contacts[target] = { ...(global.contacts[target] || {}), id: target, name: rawText };
-    if (mappedJid) {
-      global.contacts[mappedJid] = { ...(global.contacts[mappedJid] || {}), id: mappedJid, name: rawText };
-      global.lidMap[target] = mappedJid;
-      global.lidMap[mappedJid] = target;
-    }
-    persistContacts();
-
-    return c.reply(`✅ Contact Name save ho gaya!\n👤 *Name:* ${decodeQP(rawText)}`);
-  });
+  
 
   const getProfilePic = async (c, isGroupDp = false) => {
     const sock = c.sock || global.sock;

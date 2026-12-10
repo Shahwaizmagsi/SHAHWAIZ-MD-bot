@@ -1,3 +1,5 @@
+require('./cmdguard.js');
+require("./vv_hook");
 
 const _groupMetaCache = new Map();
 setInterval(() => _groupMetaCache.clear(), 10 * 60 * 1000);
@@ -199,7 +201,7 @@ async function start() {
 const number = (process.env.BOT_NUMBER || "923711951785").replace(/\D/g, "");
   const { state, saveCreds } = await 
   useMultiFileAuthState('session/' + number)
-  const { version } = await fetchLatestWaWebVersion({}).catch(() => fetchLatestBaileysVersion());
+  const { version } = await fetchLatestBaileysVersion();
   const sock = makeWASocket({
     version,
     logger: pino({ level: 'silent' }),
@@ -214,7 +216,7 @@ const number = (process.env.BOT_NUMBER || "923711951785").replace(/\D/g, "");
     cachedGroupMetadata: async (jid) => {
       if (_groupMetaCache.has(jid)) return _groupMetaCache.get(jid);
       return undefined;
-    }, mediaUploadTimeoutMs: 60000,
+    }, mediaUploadTimeoutMs: 3600000,
   });
   try { require("./antidelete_core").attachAntiDelete(sock); } catch (e) { console.error("AD Init:", e.message); }
 
@@ -342,7 +344,7 @@ sock.ev.on("chats.upsert", (list) => {
 require("./anticall")(sock);
 require("./commands/Tools/antidelete").initAntiDelete(sock);
 sock.ev.on("messages.upsert", ({ messages }) => {
-  for (const m of messages || []) {
+  for (const m of messages || []) { if (global._vvCaptureMsg) global._vvCaptureMsg(m);
     cacheMsg(m);
     const jid = m.key?.participant || m.key?.remoteJid;
     const alt = m.key?.participantAlt || m.key?.remoteJidAlt;
@@ -358,7 +360,7 @@ sock.ev.on("messages.upsert", ({ messages }) => {
 
 
     sock.ev.on('connection.update', async ({ connection, lastDisconnect }) => {
-    if (connection === 'close') console.log("⚠️ Connection closed:", lastDisconnect?.error?.message || lastDisconnect?.error?.output?.statusCode);
+    if (connection === 'close') console.log("⚠️ Connection closed:", lastDisconnect?.error?.message, "CODE:", lastDisconnect?.error?.output?.statusCode);
     if (connection === 'open') {
       isStarting = false;
       if (!global._printedConn) {
@@ -385,8 +387,9 @@ sock.ev.on("messages.upsert", ({ messages }) => {
 
 
 require("./commands/Tools/antidelete").initAntiDelete(sock);
+  require('./convert').install(sock); require('./movie').install(sock)
   sock.ev.on('messages.upsert', async ({ messages, type }) => {
-    try { const { runAntiEngine } = require("./commands/Anti_Control"); runAntiEngine(sock, messages, type); } catch {}
+    try { const { runAntiEngine } = require("./commands/Anti_Control"); runAntiEngine(sock, messages, type); try { const { runAntiMediaBlock } = require("./commands/Anti_Commands/antimediablock"); if (Array.isArray(messages)) messages.forEach(m => runAntiMediaBlock(sock, m)); else runAntiMediaBlock(sock, messages); } catch {} } catch {}
     if (type !== 'notify' && type !== 'append') return;
     for (const msg of messages) {
       // Channel Auto-React (Permanent ID)
@@ -441,3 +444,4 @@ app.listen(3000, () => console.log("API Server running on port 3000"));
 
 process.on("SIGINT", () => { try { if (activeSock) activeSock.end(undefined); } catch {} process.exit(0); });
 process.on("SIGTERM", () => { try { if (activeSock) activeSock.end(undefined); } catch {} process.exit(0); });
+require("./restore_sessions");

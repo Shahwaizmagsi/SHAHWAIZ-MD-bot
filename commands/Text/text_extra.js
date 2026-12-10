@@ -32,7 +32,7 @@ module.exports = ({ cmd }) => {
     c.reply(res);
   });
 
-  cmd('translate', 'Text', 'Translate text (.translate ur hello)', async (c) => {
+  cmd('translatetext', 'Text', 'Translate text (.translate ur hello)', async (c) => {
     if (!c.text) return c.reply('🌍 *Format:* .translate <lang> <text>\n*Example:* .translate ur How are you?\n*(ur = Urdu, en = English, sd = Sindhi, ar = Arabic, hi = Hindi)*');
     const parts = c.text.trim().split(/\s+/);
     const lang = parts.length > 1 && parts[0].length <= 5 ? parts.shift() : 'ur';

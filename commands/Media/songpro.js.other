@@ -1,0 +1,334 @@
+const { execFile } = require("child_process");
+const fs = require("fs");
+const path = require("path");
+const yts = require("yt-search");
+
+const cacheDir = path.join(__dirname, "../../temp/song_cache");
+if (!fs.existsSync(cacheDir)) fs.mkdirSync(cacheDir, { recursive: true });
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const UA = "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36";
+
+const YT_FORMAT = "140/bestaudio[ext=m4a]/bestaudio[ext=mp3]/bestaudio";
+const SC_FORMAT = "bestaudio/best";
+const MAX_BYTES = 40 * 1024 * 1024;
+const MIN_BYTES = 15000;
+
+const getBin = (name) => {
+  const p = `/data/data/com.termux/files/usr/bin/${name}`;
+  return fs.existsSync(p) ? p : name;
+};
+
+const isHttp = (u) => typeof u === "string" && /^https?:\/\//i.test(u);
+
+function detectAudioBuf(buf) {
+  if (!buf || buf.length < 12) return null;
+  if (buf.toString("ascii", 4, 8) === "ftyp") return { ext: "m4a", mime: "audio/mp4" };
+  if (buf.toString("ascii", 0, 3) === "ID3" || (buf[0] === 0xff && (buf[1] & 0xe0) === 0xe0)) return { ext: "mp3", mime: "audio/mpeg" };
+  if (buf.toString("ascii", 0, 4) === "OggS") return { ext: "ogg", mime: "audio/ogg; codecs=opus" };
+  if (buf[0] === 0x1a && buf[1] === 0x45 && buf[2] === 0xdf && buf[3] === 0xa3) return { ext: "webm", mime: "audio/webm" };
+  return null;
+}
+
+function detectAudioFile(file) {
+  try {
+    const fd = fs.openSync(file, "r");
+    const b = Buffer.alloc(16);
+    fs.readSync(fd, b, 0, 16, 0);
+    fs.closeSync(fd);
+    return detectAudioBuf(b);
+  } catch { return null; }
+}
+
+function ytdlp(args, timeout) {
+  return new Promise((resolve, reject) => {
+    execFile(getBin("yt-dlp"), args, { timeout, maxBuffer: 20 * 1024 * 1024 }, (err, stdout, stderr) => {
+      if (err) {
+        const last = String(stderr || err.message || "").split("\n").filter(Boolean).pop();
+        return reject(new Error(err.killed ? "yt-dlp time out" : (last || "yt-dlp fail")));
+      }
+      resolve(stdout);
+    });
+  });
+}
+
+function findOut(base) {
+  let best = null;
+  for (const f of fs.readdirSync(cacheDir)) {
+    if (!f.startsWith(base + ".") || /\.(part|ytdl|tmp)$/i.test(f)) continue;
+    const p = path.join(cacheDir, f);
+    const size = fs.statSync(p).size;
+    if (size > MIN_BYTES && (!best || size > best.size)) best = { p, size };
+  }
+  return best && best.p;
+}
+
+async function viaYtdlp(target, ctx, format, extraArgs = []) {
+  const cookiesPath = path.join(__dirname, "../../cookies.txt");
+  const cookieArgs = fs.existsSync(cookiesPath) ? ["--cookies", cookiesPath] : [];
+  await ytdlp([
+    target,
+    ...cookieArgs,
+    ...extraArgs,
+    "--force-ipv4", "--no-playlist", "--no-warnings",
+    "-f", format,
+    "--socket-timeout", "20", "--retries", "3",
+    "--max-filesize", "40M",
+    "-o", path.join(cacheDir, ctx.key + ".%(ext)s")
+  ], 120000);
+  const f = findOut(ctx.key);
+  if (!f) throw new Error("file nahi bani");
+  return f;
+}
+
+async function viaBackupApi(ctx) {
+  if (!isHttp(ctx.url)) throw new Error("URL nahi mila");
+  const endpoints = [
+    `https://vreden.my.id{encodeURIComponent(ctx.url)}`,
+    `https://davidcyriltech.my.id{encodeURIComponent(ctx.url)}`
+  ];
+  for (const ep of endpoints) {
+    try {
+      const ctl = new AbortController();
+      const t = setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(ep, { signal: ctl.signal, headers: { "User-Agent": UA } });
+      clearTimeout(t);
+      const d = await r.json().catch(() => null);
+      const dl = d?.result?.download?.url || d?.result?.downloadUrl || d?.result?.dl_url || d?.download_url || d?.url;
+      if (!isHttp(dl)) continue;
+
+      const ctl2 = new AbortController();
+      const t2 = setTimeout(() => ctl2.abort(), 30000);
+      const res = await fetch(dl, { signal: ctl2.signal, headers: { "User-Agent": UA } });
+      clearTimeout(t2);
+      if (!res.ok) continue;
+
+      const buf = Buffer.from(await res.arrayBuffer());
+      const fmt = detectAudioBuf(buf);
+      if (fmt && buf.length >= MIN_BYTES && buf.length <= MAX_BYTES) {
+        const f = path.join(cacheDir, `${ctx.key}.${fmt.ext}`);
+        fs.writeFileSync(f, buf);
+        return f;
+      }
+    } catch {}
+  }
+  throw new Error("backup API fail");
+}
+
+const WAYS = [
+  {
+    name: "YouTube Mobile (yt-dlp)",
+    run: (ctx) => viaYtdlp(
+      ctx.url || "ytsearch1:" + ctx.query,
+      ctx,
+      YT_FORMAT,
+      ["--extractor-args", "youtube:player_client=android_vr,android,ios"]
+    )
+  },
+  {
+    name: "SoundCloud (yt-dlp)",
+    run: (ctx) => viaYtdlp("scsearch1:" + ctx.query, ctx, SC_FORMAT)
+  },
+  {
+    name: "Backup MP3 API",
+    run: (ctx) => viaBackupApi(ctx)
+  }
+];
+
+function buildStatusBox(query) {
+  return [
+    "┏━━━━━━━━━━━━━━━━━━━━━━┓",
+    "   👑 *👑 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙-𝐌𝐃 𝐁𝐎𝐓 👑* 👑",
+    "┗━━━━━━━━━━━━━━━━━━━━━━┛",
+    "",
+    "╭─「 ⚡ *𝐒𝐘𝐒𝐓𝐄𝐌 𝐅𝐀𝐒𝐓* 」─╮",
+    "│",
+    "│ 📶 *𝐒𝐭𝐚𝐭𝐮𝐬:* Ultra Fast 🔥",
+    "│ 👑 *𝐎𝐰𝐧𝐞𝐫:* 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙 𝐁𝐇𝐀𝐈𝐈",
+    `│ 🫰 Searching song { ${query} } 🔍`,
+    "╰───────────────────╯"
+  ].join("\n");
+}
+
+function buildFailBox() {
+  return [
+    "┏━━━━━━━━━━━━━━━━━━━━━━┓",
+    "   👑 *𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙-𝐌𝐃 𝐁𝐎𝐓* 👑",
+    "┗━━━━━━━━━━━━━━━━━━━━━━┛",
+    "",
+    "╭─「 ❌ *𝐒𝐎𝐍𝐆 𝐄𝐑𝐑𝐎𝐑* 」─╮",
+    "│",
+    "│ ❌ *𝐒𝐭𝐚𝐭𝐮𝐬:* Gaana nahi aa saka",
+    "│ 🔄 *𝐓𝐢𝐩:* Thori der baad ya doosre naam se try karo",
+    "│",
+    "╰────────────────────────╯"
+  ].join("\n");
+}
+
+function buildProgressBox(pct, failed) {
+  const total = 10;
+  const filled = Math.round((pct / 100) * total);
+  const bar = "█".repeat(filled) + "░".repeat(total - filled);
+  const statusText = failed ? "Failed ❌" : (pct >= 100 ? "Ready! 100% ✅" : "Downloading... 🔄");
+  return [
+    "╭─「 📊 *𝐃𝐎𝐖𝐍𝐋𝐎𝐀𝐃 𝐏𝐑𝐎𝐆𝐑𝐄𝐒𝐒* 」─╮",
+    "│",
+    `│ ⏳ [${bar}] *${pct}%*`,
+    `│ 🚀 *𝐒𝐭𝐚𝐭𝐮𝐬:* ${statusText}`,
+    "╰────────────────────────╯"
+  ].join("\n");
+}
+
+function makeProgress(sock, chatId, after) {
+  let key = null;
+  let mode = "edit";
+  let latest = { pct: 10, failed: false };
+  let lastSent = null;
+  let busy = false;
+
+  const init = (async () => {
+    try { await after; } catch {}
+    try {
+      const m = await sock.sendMessage(chatId, { text: buildProgressBox(latest.pct, false) });
+      key = m && m.key;
+    } catch (e) { console.error("[song-ui] box nahi gaya:", e && (e.message || e)); }
+  })();
+
+  const send = async (snap) => {
+    if (mode === "edit" && key) {
+      try {
+        await Promise.race([
+          sock.sendMessage(chatId, { text: buildProgressBox(snap.pct, snap.failed), edit: key }),
+          new Promise((_, rej) => setTimeout(() => rej(new Error("edit time out")), 5000))
+        ]);
+        return;
+      } catch (e) {
+        mode = "new";
+      }
+    }
+    try { await sock.sendMessage(chatId, { text: buildProgressBox(snap.pct, snap.failed) }); } catch {}
+  };
+
+  const pump = async () => {
+    if (busy) return;
+    busy = true;
+    try {
+      await init;
+      while (latest !== lastSent) {
+        const snap = latest;
+        lastSent = snap;
+        await send(snap);
+        await sleep(700);
+      }
+    } finally { busy = false; }
+  };
+
+  return {
+    set(pct, failed = false) { latest = { pct, failed }; pump(); },
+    async flush(ms = 5000) {
+      const t0 = Date.now();
+      while ((busy || latest !== lastSent) && Date.now() - t0 < ms) await sleep(150);
+    }
+  };
+}
+
+module.exports = ({ cmd }) => {
+  console.log("[songpro] loaded: .song command taiyar (3 bulletproof ways)");
+  cmd("song", "Media", "Fast Song Downloader", async (c) => {
+    const query = (c.text || "").trim();
+    if (!query) return c.reply("❌ *Gaane ya video ka naam dein!*");
+
+    const sock = c.sock || global.sock;
+    const chatId = c.from;
+    const quoted = c.msg || c.m || c.raw || undefined;
+
+    let box1 = Promise.resolve();
+    try { box1 = Promise.resolve(c.reply(buildStatusBox(query))).catch(() => {}); } catch {}
+    const ui = makeProgress(sock, chatId, box1);
+    ui.set(20);
+
+    const sendMsg = async (m, tries) => {
+      let le;
+      for (let i = 0; i < tries; i++) {
+        try { return await sock.sendMessage(chatId, m, { quoted }); }
+        catch (e) { le = e; if (i < tries - 1) await sleep(1500); }
+      }
+      throw le;
+    };
+
+    const trySend = async (file) => {
+      const fmt = detectAudioFile(file);
+      if (!fmt) return false;
+      const data = fs.readFileSync(file);
+      try {
+        await sendMsg({ audio: data, mimetype: fmt.mime, ptt: false }, 2);
+        return true;
+      } catch (e1) {
+        console.error("[song] audio send fail:", e1 && (e1.message || e1));
+        try {
+          await sendMsg({ document: data, mimetype: fmt.mime, fileName: "song." + fmt.ext }, 1);
+          return true;
+        } catch (e2) {
+          console.error("[song] document send fail:", e2 && (e2.message || e2));
+          return false;
+        }
+      }
+    };
+
+    const ctx = { query, url: null, key: "song_" + query.toLowerCase().replace(/[^a-z0-9]/g, "_").slice(0, 45) };
+    try {
+      const m = query.match(/https?:\/\/\S+/);
+      if (m) {
+        ctx.url = m[0];
+        const id = m[0].match(/(?:v=|youtu\.be\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+        if (id) ctx.key = "song_" + id[1];
+      } else {
+        for (const q of [query, query + " song", query + " official audio"]) {
+          let vids = [];
+          try { const r = await yts(q); vids = (r && Array.isArray(r.videos)) ? r.videos : []; } catch {}
+          if (vids.length) {
+            ctx.url = vids[0].url;
+            ctx.key = "song_" + vids[0].videoId;
+            break;
+          }
+          await sleep(400);
+        }
+      }
+    } catch (e) { console.log("[song] search error:", e && e.message); }
+
+    const cached = fs.readdirSync(cacheDir).find((f) => f.startsWith(ctx.key + ".") && fs.statSync(path.join(cacheDir, f)).size > MIN_BYTES);
+    if (cached) {
+      const p = path.join(cacheDir, cached);
+      ui.set(80);
+      if (await trySend(p)) { ui.set(100); await ui.flush(); return; }
+      try { fs.unlinkSync(p); } catch {}
+    }
+
+    let lastErr = "";
+    for (let i = 0; i < WAYS.length; i++) {
+      const way = WAYS[i];
+      let file = null;
+      ui.set(30 + i * 25);
+      try {
+        file = await way.run(ctx);
+        ui.set(90);
+        if (await trySend(file)) {
+          console.log(`[song] OK via way ${i + 1}: ${way.name}`);
+          ui.set(100);
+          await ui.flush();
+          return;
+        }
+        lastErr = `${way.name}: bhej nahi saka`;
+      } catch (e) {
+        lastErr = `${way.name}: ${e && (e.message || e)}`;
+        console.log(`[song] way ${i + 1} (${way.name}) fail: ${e && (e.message || e)}`);
+      }
+      if (file) { try { fs.unlinkSync(file); } catch {} }
+    }
+
+    console.error("[song] sab ways fail. Last:", lastErr);
+    ui.set(95, true);
+    await ui.flush(4000);
+    return c.reply(buildFailBox());
+  });
+};

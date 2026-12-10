@@ -31,13 +31,7 @@ module.exports = ({ cmd }) => {
     }
   };
 
-  cmd("soorat", "Islamic Knowledge", "All 114 Soorat Names List (.soorat list)", async (c) => {
-    const arg = (c.text || "").trim().toLowerCase();
-    if (!arg || arg === "list" || arg === "all") {
-      return await sendSurahList(c);
-    }
-    return c.reply("❌ Tamam Suraton ke naam dekhne ke liye likhein: *.soorat list*");
-  });
+  
 
   cmd("sooratlist", "Islamic Knowledge", "All 114 Soorat Names List", sendSurahList);
 };

@@ -213,8 +213,8 @@ module.exports = ({ cmd }) => {
   cmd('translate', 'AI Assistant', '[Auto Translator] .translate on / off / status', async (c) => {
     if (!(c.msg && c.msg.key && c.msg.key.fromMe)) return;
     const a = (c.text || '').trim().toLowerCase();
-    if (a === 'on') { state.on = true; saveState(); return c.reply('✅ *Translate ON*'); }
-    if (a === 'off') { state.on = false; saveState(); return c.reply('🔕 *Translate OFF*'); }
+    if (a === 'on') { state.on = true; saveState(); return c.reply('╭─「 🌐 *𝐀𝐔𝐓𝐎 𝐓𝐑𝐀𝐍𝐒𝐋𝐀𝐓𝐎𝐑* 」─╮\n│\n│ ✅ *𝐒𝐭𝐚𝐭𝐮𝐬:* ON 🔥\n│ 🌍 Har zubaan ➜ Roman Urdu\n│ 📩 Tarjuma aap ki self chat mein ayega\n│ ⚡ *𝐒𝐩𝐞𝐞𝐝:* Ultra Fast\n│\n│ 👑 *𝐎𝐰𝐧𝐞𝐫:* 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙 𝐁𝐇𝐀𝐈𝐈\n│ 🤖 *𝐁𝐨𝐭:* 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙-𝐌𝐃 𝐁𝐎𝐓\n╰────────────────────────╯'); }
+    if (a === 'off') { state.on = false; saveState(); return c.reply('🔕╭─「 🌐 *𝐀𝐔𝐓𝐎 𝐓𝐑𝐀𝐍𝐒𝐋𝐀𝐓𝐎𝐑* 」─╮\n│\n│ ❌ *𝐒𝐭𝐚𝐭𝐮𝐬:* OFF 💤\n│ 🌍 Tarjuma band hai\n│ 📩 Dobara chalane ke liye: .translate on\n│ ⚡ *𝐒𝐩𝐞𝐞𝐝:* Ultra Fast\n│\n│ 👑 *𝐎𝐰𝐧𝐞𝐫:* 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙 𝐁𝐇𝐀𝐈𝐈\n│ 🤖 *𝐁𝐨𝐭:* 𝐒𝐇𝐀𝐇𝐖𝐀𝐈𝐙-𝐌𝐃 𝐁𝐎𝐓\n╰────────────────────────╯'); }
     return c.reply('🌐 *Translate:* ' + (state.on ? 'ON ✅' : 'OFF 🔕') + '\n\nUse: .translate on / .translate off');
   });
   cmd('tl', 'AI Assistant', '[Translator] .tl <language> = jawab ki zubaan chuno', async (c) => {

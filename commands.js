@@ -63,6 +63,25 @@ const trim = (s, n = 900) => (s.length > n ? s.slice(0, n) + '…' : s);
 // =====================================================
 // GENERAL
 // =====================================================
+const sendMenu = (c, text) => {
+  const sock = c.sock || global.sock;
+  if (sock?.sendMessage) {
+    return sock.sendMessage(c.from, {
+      text,
+      contextInfo: {
+        forwardingScore: 999,
+        isForwarded: true,
+        forwardedNewsletterMessageInfo: {
+          newsletterJid: config.channelJid || "120363414281687197@newsletter",
+          newsletterName: config.channelName || config.botName,
+          serverMessageId: 1
+        }
+      }
+    }, { quoted: c.msg });
+  }
+  return c.reply(text);
+};
+
 cmd('menu', 'General', 'Categories aur commands ki list', (c) => {
   const cats = {};
   all.forEach((x) => (cats[x.cat] ||= []).push(x));
@@ -84,7 +103,7 @@ cmd('menu', 'General', 'Categories aur commands ki list', (c) => {
       t += `*${idx + 1}. ${k.toUpperCase()}* (${v.length})\n`;
     });
     t += `\n💡 *Category kholne ke liye likhein:*\n${c.prefix}menu 2  _(ya ${c.prefix}menu ai assistant)_`;
-    return c.reply(t);
+    return sendMenu(c, t);
   }
 
   if (q === "all") {
@@ -92,32 +111,28 @@ cmd('menu', 'General', 'Categories aur commands ki list', (c) => {
     for (const [k, v] of sortedEntries) {
       t += `\n*━━ ${k.toUpperCase()} (${v.length}) ━━*\n` + v.map((x) => `• ${c.prefix}${x.name}`).join("\n") + "\n";
     }
-    return c.reply(t);
+    return sendMenu(c, t);
   }
 
   // Number se category select karna (e.g. .menu 1, .menu 2)
   const formatCategoryList = (k, v, prefix) => {
   if (k.toLowerCase() === "ai assistant") {
     return [
-      "*1 : PHOTO GENERATOR (5)*",
-      `• ${prefix}fluxai`, `• ${prefix}sdxl`, `• ${prefix}animeai`, `• ${prefix}logoai`, `• ${prefix}aiimg`, "",
-      "*2 : VIDEO GENERATOR (3)*",
-      `• ${prefix}flowai`, `• ${prefix}vidai`, `• ${prefix}soraai`, "",
-      "*3 : EMOJI GENERATOR (2)*",
+      "*1 : EMOJI GENERATOR (2)*",
       `• ${prefix}emojiai`, `• ${prefix}emojimix`, "",
-      "*4 : COMMUNICATION AI (6)*",
+      "*2 : COMMUNICATION AI (6)*",
       `• ${prefix}chatgpt`, `• ${prefix}gemini`, `• ${prefix}claude`, `• ${prefix}deepseek`, `• ${prefix}llama`, `• ${prefix}blackbox`, "",
-      "*5 : PDF GENERATOR (3)*",
+      "*3 : PDF GENERATOR (3)*",
       `• ${prefix}pdfai`, `• ${prefix}notespdf`, `• ${prefix}resumepdf`, "",
-      "*6 : STUDY AI (3)*",
+      "*4 : STUDY AI (3)*",
       `• ${prefix}studyai`, `• ${prefix}mathai`, `• ${prefix}summaryai`, "",
-      "*7 : PREPARE AI FOR TESTS (3)*",
+      "*5 : PREPARE AI FOR TESTS (3)*",
       `• ${prefix}testai`, `• ${prefix}quizai`, `• ${prefix}examai`, "",
-      "*8 : WEBSITE GENERATOR (3)*",
+      "*6 : WEBSITE GENERATOR (3)*",
       `• ${prefix}webai`, `• ${prefix}landingai`, `• ${prefix}portfolioai`, "",
-      "*9 : ENGLISH SPEAKER AI (1)*",
+      "*7 : ENGLISH SPEAKER AI (1)*",
       `• ${prefix}englishai`, "",
-      "*10 : TRANSLATOR AI (2)*",
+      "*8 : TRANSLATOR AI (2)*",
       `• ${prefix}translateai`, `• ${prefix}urduai`
     ].join("\n");
   }
@@ -129,7 +144,7 @@ cmd('menu', 'General', 'Categories aur commands ki list', (c) => {
     if (sortedEntries[idx]) {
       const [k, v] = sortedEntries[idx];
       const list = formatCategoryList(k, v, c.prefix);
-      return c.reply(`╭━━〔 *${k.toUpperCase()} (${v.length})* 〕━━╮\n\n${list}\n\n💡 Details ke liye: ${c.prefix}menu <command>`);
+      return sendMenu(c, `╭━━〔 *${k.toUpperCase()} (${v.length})* 〕━━╮\n\n${list}\n\n💡 Details ke liye: ${c.prefix}menu <command>`);
     }
   }
 
@@ -138,7 +153,7 @@ cmd('menu', 'General', 'Categories aur commands ki list', (c) => {
   if (catMatch) {
     const [k, v] = catMatch;
     const list = formatCategoryList(k, v, c.prefix);
-    return c.reply(`╭━━〔 *${k.toUpperCase()} (${v.length})* 〕━━╮\n\n${list}\n\n💡 Details ke liye: ${c.prefix}menu <command>`);
+    return sendMenu(c, `╭━━〔 *${k.toUpperCase()} (${v.length})* 〕━━╮\n\n${list}\n\n💡 Details ke liye: ${c.prefix}menu <command>`);
   }
 
   // Single command ki details check karna (e.g. .menu song)
@@ -452,7 +467,7 @@ color: () => `🎨 Lucky Color: *${['Red ❤️', 'Blue 💙', 'Black 🖤', 'Go
 luckynumber: () => `🔢 Lucky Number: *${Math.floor(Math.random() * 100) + 1}*`,
 country: () => `🌍 Next Trip: *${['Turkey 🇹🇷', 'Dubai 🇦🇪', 'Switzerland 🇨🇭', 'Japan 🇯🇵', 'Maldives 🇲🇻', 'Saudi Arabia 🇸🇦'][Math.floor(Math.random() * 6)]}*`,
 food: () => `🍽️ Aaj Kya Khao: *${['Chicken Biryani 🍛', 'Zinger Burger 🍔', 'Pepperoni Pizza 🍕', 'Karahi Gosht 🥘', 'Momos 🥟', 'Ice Cream 🍨'][Math.floor(Math.random() * 6)]}*`,
-movie: () => `🎬 Movie Suggestion: *${['Inception', 'Interstellar', '3 Idiots', 'Jawan', 'Avengers: Endgame', 'KGF Chapter 2'][Math.floor(Math.random() * 6)]}*`,
+movie_suggestion: () => `🎬 Movie Suggestion: *${['Inception', 'Interstellar', '3 Idiots', 'Jawan', 'Avengers: Endgame', 'KGF Chapter 2'][Math.floor(Math.random() * 6)]}*`,
 
 mentalage: () => `🎂 Mental Age: *${Math.floor(Math.random() * 85) + 5} Saal*`,
 height: () => `📏 Virtual Height: *${Math.floor(Math.random() * 3) + 4} feet ${Math.floor(Math.random() * 12)} inches*`,

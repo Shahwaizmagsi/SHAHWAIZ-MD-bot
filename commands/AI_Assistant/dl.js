@@ -188,7 +188,7 @@ function ytError(r) {
 
 async function ytdlpDownload(url) {
   const id = 'dl_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
-  const args = ['-f', 'best[ext=mp4]/best', '--no-playlist', '--no-warnings',
+  const args = ['-f', 'bv*[height<=720][ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv*[height<=720]+ba/b', '--merge-output-format', 'mp4', '--js-runtimes', 'node', '--remote-components', 'ejs:github', '--no-playlist', '--no-warnings',
     '--socket-timeout', '30', '--retries', '3', '--max-filesize', '95M',
     '--user-agent', UA, '-o', path.join(TMP, id + '.%(ext)s'), url];
   let r = await runYtdlp('yt-dlp', [], args);
@@ -218,7 +218,7 @@ async function ytMeta(url) {
   return { title: j.title || j.description, author: j.channel || j.uploader || j.uploader_id, ts, duration: j.duration, views: j.view_count };
 }
 
-async function fetchVideo(url0) {
+async function fetchVideoMain(url0) {
   const url = await resolveUrl(url0);
   const isTT = /tiktok\.com/i.test(url);
   const twP = isTT ? tikwm(url).catch(() => null) : Promise.resolve(null);
@@ -267,6 +267,20 @@ async function fetchVideo(url0) {
   return { buf, meta };
 }
 
+const dlsrc = require('./dlsources.js');
+async function fetchVideo(url0) {
+  try { return await fetchVideoMain(url0); }
+  catch (e1) {
+    try {
+      const r = await dlsrc.fallbackDownload(url0);
+      console.log('DL fallback ok via', r.via);
+      return { buf: r.buf, meta: r.meta || {} };
+    } catch (e2) {
+      throw new Error(String(e1.message || e1).slice(0, 100) + '\n' + String(e2.message || e2));
+    }
+  }
+}
+
 // ───────── Command ─────────
 function fixVideo(buf) {
   return new Promise((resolve) => {
@@ -313,18 +327,18 @@ module.exports = ({ cmd }) => {
     const platform = platformOf(url);
     await c.reply(boxFetching(platform));
 
-    let timer, sent = null, pct = 0;
+    let timer, sent = null, pct = 0, finished = false;
     const edit = async (p, failed) => {
-      if (!sent) return;
+      if (finished && p < 100 && !failed) return;
+      if (p >= 100) finished = true;
+      if (!sent || (finished && p < 100 && !failed)) return;
       try { await c.sock.sendMessage(c.from, { text: boxProgress(p, failed), edit: sent.key }); } catch (e) {}
     };
     try {
       sent = await c.sock.sendMessage(c.from, { text: boxProgress(0) }, { quoted: c.msg });
       let busy = false;
       timer = setInterval(async () => {
-        if (busy || pct >= 90) return;
-        busy = true;
-        pct += 10;
+        if (busy || pct >= 98) return; busy = true; pct += pct < 90 ? 10 : 1;
         await edit(pct);
         busy = false;
       }, 1500);
@@ -332,6 +346,8 @@ module.exports = ({ cmd }) => {
       let { buf, meta } = await fetchVideo(url);
       buf = await fixVideo(buf);
       clearInterval(timer);
+      finished = true;
+      await new Promise(r => setTimeout(r, 1800));
       const mb = buf.length / 1048576;
       if (mb > 95) { await edit(pct, true); return c.reply('❌ Video bohat bari hai (' + mb.toFixed(0) + 'MB).'); }
       await edit(100);
@@ -345,7 +361,7 @@ module.exports = ({ cmd }) => {
     } catch (e) {
       clearInterval(timer);
       await edit(pct, true);
-      await c.reply('❌ Download nahi hui.\n_' + String(e.message || e).slice(0, 250) + '_');
+      await c.reply('❌ Download nahi hui.\n_' + String(e.message || e).slice(0, 900) + '_');
     }
   });
 };

@@ -1,3 +1,4 @@
+const { reelFix, sendRetry } = require('../../reel_fix.js');
 module.exports = ({ cmd }) => {
   const fs = require("fs");
   const os = require("os");
@@ -74,9 +75,9 @@ module.exports = ({ cmd }) => {
     if (num < 1 || num > links.length) {
       return c.reply(`❌ Sirf *1* se *${links.length}* tak ka number likhein!`);
     }
-    const videoBuf = await resolvePinterestVideo(links[num - 1]);
+    const videoBuf = await reelFix(await resolvePinterestVideo(links[num - 1]));
     const duration = getVideoDuration(videoBuf);
-    await c.sock.sendMessage(
+    await sendRetry(c.sock, 
       c.from,
       {
         video: videoBuf,
@@ -114,9 +115,9 @@ module.exports = ({ cmd }) => {
 
       const batch = getNextBatch(c.from, 1);
       const item = batch[0];
-      const videoBuf = await resolvePinterestVideo(item.url);
+      const videoBuf = await reelFix(await resolvePinterestVideo(item.url));
       const duration = getVideoDuration(videoBuf);
-      await c.sock.sendMessage(
+      await sendRetry(c.sock, 
         c.from,
         {
           video: videoBuf,

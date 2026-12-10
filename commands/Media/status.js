@@ -101,7 +101,6 @@ module.exports = ({ cmd }) => {
             "--no-playlist",
             "--no-warnings",
             "--geo-bypass",
-            "--extractor-args", "youtube:player_client=tv_embedded,web,android",
             "-f", "best[ext=mp4][height<=360]/best[ext=mp4][height<=480]/best[ext=mp4]",
             "--max-filesize", "40M",
             "-o", outFile

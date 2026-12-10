@@ -353,9 +353,9 @@ module.exports = ({ cmd }) => {
   };
 
   // cmd("dl", "Media", "Universal No-Watermark Video Downloader", handleAllDownload);
-  cmd("tiktok", "Media", "TikTok No-Watermark Downloader", handleAllDownload);
-  cmd("tt", "Media", "TikTok No-Watermark Downloader", handleAllDownload);
-  cmd("ig", "Media", "Instagram Reels Downloader", handleAllDownload);
-  cmd("fb", "Media", "Facebook Video Downloader", handleAllDownload);
-  cmd("pin", "Media", "Pinterest Video Downloader", handleAllDownload);
+  // cmd("tiktok", "Media", "TikTok No-Watermark Downloader", handleAllDownload);
+  
+  
+  // cmd("fb", "Media", "Facebook Video Downloader", handleAllDownload);
+  // cmd("pin", "Media", "Pinterest Video Downloader", handleAllDownload);
 };

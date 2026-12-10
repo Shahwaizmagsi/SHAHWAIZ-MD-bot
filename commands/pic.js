@@ -50,46 +50,5 @@ async function searchImages(query) {
 }
 
 module.exports = ({ cmd }) => {
-  cmd('pic', 'Media', 'Search any picture', async (c) => {
-    const query = (c.text || '').trim();
-    if (!query) {
-      return c.reply('Koi naam likhein.\nExample: *.pic minar e pakistan*');
-    }
-
-    try {
-      const results = await searchImages(query);
-      if (!results || results.length === 0) {
-        return c.reply(`"${query}" ki koi picture nahi mili.`);
-      }
-
-      const topResults = results.slice(0, 10).sort(() => Math.random() - 0.5);
-      const sock = c.sock || c.conn || c.client;
-      const from = c.from || c.chat || c.jid;
-      const quoted = c.msg || c.m;
-
-      for (const imgUrl of topResults) {
-        try {
-          if (sock && from) {
-            await sock.sendMessage(from, {
-              image: { url: imgUrl },
-              caption: `🖼️ *Result for:* ${query}`
-            }, quoted ? { quoted } : {});
-            return;
-          } else if (c.sendImage) {
-            await c.sendImage(imgUrl, `🖼️ *Result for:* ${query}`);
-            return;
-          } else {
-            return c.reply(`🖼️ *${query}:*\n${imgUrl}`);
-          }
-        } catch (sendErr) {
-          continue;
-        }
-      }
-
-      c.reply('Picture download nahi ho saki, dobara try karein.');
-    } catch (e) {
-      console.log('PIC ERROR:', e);
-      c.reply(`Error: ${e.message}`);
-    }
-  });
+  
 };
