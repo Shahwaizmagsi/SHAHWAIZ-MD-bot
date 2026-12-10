@@ -20,3 +20,5 @@ groq.key
 autopush.log
 status_cache.json
 session_old*/
+google.json
+*.key
