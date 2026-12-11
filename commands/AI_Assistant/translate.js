@@ -27,7 +27,7 @@ const pickModels = async (key) => {
     ids.sort((x, y) => rank(x) - rank(y));
     if (ids.length) { modelCache = ids.slice(0, 4); return modelCache; }
   } catch (e) {}
-  return ['llama-3.3-70b-versatile', 'llama-3.1-8b-instant'];
+  return ['openai/gpt-oss-120b', 'openai/gpt-oss-20b'];
 };
 const ask = async (system, user) => {
   const key = readKey();

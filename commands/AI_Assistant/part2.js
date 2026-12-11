@@ -33,7 +33,7 @@ const groqAsk = async (prompt, system) => {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
     body: JSON.stringify({
-      model: "llama-3.1-8b-instant",
+      model: "openai/gpt-oss-20b",
       messages: [{ role: "system", content: system }, { role: "user", content: prompt }],
       temperature: 0.7,
       max_tokens: 700,
@@ -87,7 +87,7 @@ const mkMsgs = (prompt, system, hist) => [{ role: "system", content: system }, .
 const groqChat = async (prompt, system, hist) => {
   const key = groqKey();
   if (!key) return null;
-  for (const model of ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"]) {
+  for (const model of ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]) {
     try {
       const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
