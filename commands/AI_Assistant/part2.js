@@ -538,7 +538,7 @@ module.exports = ({ cmd }) => {
       ? "Data: " + k + "._"
       : "Is test ke purane papers bot mein add nahi hain, isliye andaza AI ke aam ilm se hai._";
     try {
-      const ans = await askMem(c, q, sys, undefined, "powerfulai-" + (PC.key || "gen"));
+      const real = /-mcq$/.test(PC.key || "") ? require("./realmcq.js").realMcq(rawq) : null; if (real && real.full) return await sendLong(c, real.text); const ans = (real ? real.text + "\n\n*Baqi MCQs AI ne banaye (textbook se verify karein):*\n\n" : "") + await askMem(c, q, sys, undefined, "powerfulai-" + (PC.key || "gen"));
       if (PC.pdf) await require("./powerpdf.js").send(c, q, ans); return await sendLong(c, "*Powerful AI*\n\n" + ans + "\n\n_Yeh andaza hai, guarantee nahi. " + note);
     } catch (e) { return c.reply("❌ " + e.message); }
   });
