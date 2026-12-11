@@ -282,7 +282,7 @@ const toHTML = (title, text) => {
 
 const sendLong = async (c, text) => {
   text = String(text).replace(/^#{1,6}\s*(.+)$/gm, "*$1*").replace(/\*\*(.+?)\*\*/g, "*$1*");
-  for (let i = 0; i < text.length; i += 3500) await c.reply(text.slice(i, i + 3500));
+  let buf = ""; const parts = []; for (const ln of text.split("\n")) { if ((buf + "\n" + ln).length > 3300 && buf) { parts.push(buf); buf = ln; } else buf = buf ? buf + "\n" + ln : ln; } if (buf) parts.push(buf); for (const p of parts) await c.reply(p);
 };
 
 const makePDF = (title, text) =>
