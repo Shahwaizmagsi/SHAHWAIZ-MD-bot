@@ -92,7 +92,7 @@ const groqChat = async (prompt, system, hist) => {
       const r = await fetch("https://api.groq.com/openai/v1/chat/completions", {
         method: "POST",
         headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-        body: JSON.stringify({ model, messages: mkMsgs(prompt, system, hist), temperature: 0.3, max_tokens: 3000 }),
+        body: JSON.stringify({ model, messages: mkMsgs(prompt, system, hist), temperature: 0.3, max_tokens: 8000 }),
         signal: AbortSignal.timeout(50000),
       });
       if (r.status === 401) { lastErr = "groq.key galat hai"; return null; }
