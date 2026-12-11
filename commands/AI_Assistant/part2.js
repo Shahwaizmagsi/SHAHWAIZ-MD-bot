@@ -528,7 +528,7 @@ module.exports = ({ cmd }) => {
     "Saved papers dekhne ke liye: .paperlist",
   ].join("\n");
   cmd("powerfulai", "AI Assistant", "[Powerful AI] Pakistani tests: repeated sawal aur andaza", async (c) => {
-    const rawq = (c.text || "").trim(); const PC = require("./powercat.js").route(rawq); const q = PC.q || "";
+    ensureAuto(c.sock); const rawq = (c.text || "").trim(); const PC = require("./powercat.js").route(rawq); const q = PC.q || "";
     if (PC.help) return c.reply(PC.helpText);
     await c.reply(PC.wait);
     const k = pMatch(q);
@@ -765,7 +765,39 @@ module.exports = ({ cmd }) => {
     return c.reply("✅ *Fetch khatam*\n\n" + rows.join("\n") + tip + "\n\nAb chalao: .powerfulai " + name);
   });
 
-  const MED_RE = /\b(mbbs|bds|mdcat|medical|doctor)\b/i;
+  
+// AUTOFETCH_START
+let autoTimer = null;
+const runAuto = async (sock, jid) => {
+  const st = sLoad(); const news = [];
+  for (const k of Object.keys(st.sites)) {
+    let n = 0;
+    for (const u of st.sites[k]) { try { const r = await fetchSite(k, u, st); n += r.saved; } catch (e) { console.log("[autofetch]", k, e.message); } }
+    if (n) news.push("• " + k + ": " + n + " naye paper");
+  }
+  st.lastAuto = new Date().toISOString(); sSave(st);
+  if (news.length && jid) { try { await sock.sendMessage(jid, { text: "📥 *Naye papers add hue*\n\n" + news.join("\n") }); } catch (e) {} }
+};
+const ensureAuto = (sock) => {
+  if (autoTimer) return;
+  const st = sLoad();
+  if (!st.autoJid) return;
+  autoTimer = setInterval(() => runAuto(sock, st.autoJid).catch((e) => console.log("[autofetch]", e.message)), 24 * 60 * 60 * 1000);
+  const last = st.lastAuto ? Date.parse(st.lastAuto) : 0;
+  if (Date.now() - last > 20 * 60 * 60 * 1000) setTimeout(() => runAuto(sock, st.autoJid).catch(() => {}), 60000);
+};
+cmd("autoupdate", "AI Assistant", "[Powerful AI] Roz naye papers khud lein (on/off/now)", async (c) => {
+  if (!ownerOnly(c)) return c.reply("❌ Sirf owner.");
+  const a = (c.text || "").trim().toLowerCase();
+  const st = sLoad();
+  if (a === "on") { st.autoJid = c.from; sSave(st); ensureAuto(c.sock); return c.reply("✅ Auto update on. Har 24 ghante saari saved sites check hongi, naye papers aate hi yahan bataunga."); }
+  if (a === "off") { delete st.autoJid; sSave(st); if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } return c.reply("🛑 Auto update band."); }
+  if (a === "now") { await c.reply("⏳ Sab sites check ho rahi hain, kuch minute lagenge..."); await runAuto(c.sock, c.from); return c.reply("✅ Check poora."); }
+  return c.reply("Istemal:\n.autoupdate on\n.autoupdate off\n.autoupdate now\n\nAakhri check: " + (st.lastAuto || "abhi tak nahi"));
+});
+// AUTOFETCH_END
+
+const MED_RE = /\b(mbbs|bds|mdcat|medical|doctor)\b/i;
   const MED_EXTRA = [
     "",
     "MEDICAL MODE: the user is preparing for the MBBS/BDS admission test (MDCAT)",
