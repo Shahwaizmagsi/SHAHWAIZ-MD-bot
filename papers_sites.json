@@ -148,6 +148,30 @@
     ],
     "clerk": [
       "https://testpointpk.com"
+    ],
+    "student": [
+      "https://wikipedia.org",
+      "https://britannica.com",
+      "https://khanacademy.org",
+      "https://ilmkidunya.com",
+      "https://taleem360.com",
+      "https://testpointpk.com",
+      "https://pakmcqs.com",
+      "https://toppr.com",
+      "https://byjus.com",
+      "https://vedantu.com",
+      "https://study.com",
+      "https://thoughtco.com",
+      "https://sciencedirect.com",
+      "https://nature.com",
+      "https://nationalgeographic.com",
+      "https://nasa.gov",
+      "https://nih.gov",
+      "https://wolframalpha.com",
+      "https://geeksforgeeks.org",
+      "https://tutorialspoint.com",
+      "https://investopedia.com",
+      "https://history.com"
     ]
   },
   "done": {
