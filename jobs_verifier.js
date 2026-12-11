@@ -1,9 +1,7 @@
 const axios = require("axios");
 const cheerio = require("cheerio");
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { askGrokAI } = require("./grok_helper");
 
-const API_KEY = process.env.GEMINI_API_KEY || "APNI_GEMINI_API_KEY_YAHAN_DALEIN";
-const genAI = new GoogleGenerativeAI(API_KEY);
 
 async function gatherJobSources(jobQuery) {
   const results = [];

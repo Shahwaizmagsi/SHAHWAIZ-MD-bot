@@ -1,11 +1,9 @@
 const axios = require("axios");
 const cheerio = require("cheerio");
 const fs = require("fs");
-const { GoogleGenerativeAI } = require("@google/generative-ai");
+const { askGrokAI } = require("./grok_helper");
 
 // Apni Gemini API key yahan ya .env mein rakhein
-const API_KEY = process.env.GEMINI_API_KEY || "APNI_GEMINI_API_KEY_YAHAN_DALEIN";
-const genAI = new GoogleGenerativeAI(API_KEY);
 
 // Web se 15-20 sources ka data ikatha karne ka function
 async function gatherMultiSourceEvidence(question) {
