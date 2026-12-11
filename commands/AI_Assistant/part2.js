@@ -528,18 +528,18 @@ module.exports = ({ cmd }) => {
     "Saved papers dekhne ke liye: .paperlist",
   ].join("\n");
   cmd("powerfulai", "AI Assistant", "[Powerful AI] Pakistani tests: repeated sawal aur andaza", async (c) => {
-    const q = (c.text || "").trim();
-    if (!q) return c.reply(POWER_HELP);
-    await c.reply("⏳ *Analysis ho rahi hai...*");
+    const rawq = (c.text || "").trim(); const PC = require("./powercat.js").route(rawq); const q = PC.q || "";
+    if (PC.help) return c.reply(PC.helpText);
+    await c.reply(PC.wait);
     const k = pMatch(q);
     const block = k ? dataBlock(k) : "";
-    const sys = POWER_SYS + (MED_RE.test(q) ? MED_EXTRA : "") + (block ? "\n\n" + block.slice(0, 5000) : "");
+    const sys = (PC.override ? PC.extra : POWER_SYS + PC.extra) + (MED_RE.test(q) ? MED_EXTRA : "") + (block ? "\n\n" + block.slice(0, 5000) : "");
     const note = block
       ? "Data: " + k + "._"
       : "Is test ke purane papers bot mein add nahi hain, isliye andaza AI ke aam ilm se hai._";
     try {
-      const ans = await askMem(c, q, sys, undefined, "powerfulai");
-      await require("./powerpdf.js").send(c, q, ans); return await sendLong(c, "*Powerful AI*\n\n" + ans + "\n\n_Yeh andaza hai, guarantee nahi. " + note);
+      const ans = await askMem(c, q, sys, undefined, "powerfulai-" + (PC.key || "gen"));
+      if (PC.pdf) await require("./powerpdf.js").send(c, q, ans); return await sendLong(c, "*Powerful AI*\n\n" + ans + "\n\n_Yeh andaza hai, guarantee nahi. " + note);
     } catch (e) { return c.reply("❌ " + e.message); }
   });
 
