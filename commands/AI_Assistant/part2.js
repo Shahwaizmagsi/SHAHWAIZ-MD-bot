@@ -171,7 +171,7 @@ const firstGood = (ps) => new Promise((resolve) => {
   const fin = () => { left -= 1; if (left <= 0) resolve(null); };
   ps.forEach((p) => {
     Promise.resolve(p).then((t) => { if (t && !bad(t)) resolve(t); else fin(); })
-      .catch((e) => { lastErr = String(e && e.message); if (isNet(e)) netFail = true; fin(); });
+      .catch((e) => { lastErr = String(e && e.message); console.log("[ai-err]", String(e && e.message), e && e.cause && e.cause.code); fin(); });
   });
 });
 
