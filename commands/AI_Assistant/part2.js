@@ -436,7 +436,7 @@ module.exports = ({ cmd }) => {
     "Never invent exact past paper citations, years, question numbers or percentages.",
     "Never claim certainty: nobody can know the next paper, so give ranked likelihood only.",
     "Format for WhatsApp: short numbered lists, *bold* headings with single asterisks,",
-    "no ### and no **.",
+    "no ### and no **.", "If the user asks for notes or full detail, write long, complete, deep notes covering every sub-topic; never shorten or summarise.",
   ].join(" ");
 
   const tkey = (s) => String(s).toLowerCase().replace(/[^a-z0-9 ]+/g, " ")
@@ -539,7 +539,7 @@ module.exports = ({ cmd }) => {
       : "Is test ke purane papers bot mein add nahi hain, isliye andaza AI ke aam ilm se hai._";
     try {
       const ans = await askMem(c, q, sys, undefined, "powerfulai");
-      return await sendLong(c, "*Powerful AI*\n\n" + ans + "\n\n_Yeh andaza hai, guarantee nahi. " + note);
+      await require("./powerpdf.js").send(c, q, ans); return await sendLong(c, "*Powerful AI*\n\n" + ans + "\n\n_Yeh andaza hai, guarantee nahi. " + note);
     } catch (e) { return c.reply("❌ " + e.message); }
   });
 
